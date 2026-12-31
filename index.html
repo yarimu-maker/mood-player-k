@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F0E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191410" media="(prefers-color-scheme: dark)">
+<meta name="description" content="지금 기분과 가는 방향을 고르면 290곡 중 어울리는 5곡 또는 10곡을 유튜브 링크와 함께 골라 주는 Mint Viento의 무드 플레이어.">
+<title>Mint Viento 무드 플레이어</title>
+<style>
+/* ───────────────────────────────────────────────────────────────
+   Mint Viento 무드 플레이어 — 원 디자인 노트
+
+   이 화면이 될 수 있는 세 가지:
+     1. 해가 드는 청음실: 크림빛 벽, 민트빛 바이닐, 따뜻한 나무 선반.
+     2. 하얀 책상 위에 부챗살처럼 펼친 파스텔 믹스테이프 슬리브 한 무더기.
+     3. 물결 무늬를 새긴 민트빛 티신.
+   고른 하나: 밝은 민트 비엔또 스튜디오의 책상 — 따뜻한 알라바스터(#F7F8F5)
+   바탕에 민트와 하늘빛이 번지고, 화면마다 믹스테이프 슬리브 한 장을
+   올려 둔 듯한 구성. 짙은 초록빛 회색 잉크(#172623)에 Hahmlet 제목과
+   Pretendard 본문, 에메랄드(#2E8B6E)가 실선과 버튼을 잇고, Analog Sound
+   클립아트의 테라코타·머스터드·네이비가 따뜻함을 더한다.
+   좁은 화면에서는 한 줄로, 넓은 화면에서는 두 칸(글과 그림, 슬리브와
+   목록)으로 열린다.
+   ─────────────────────────────────────────────────────────────── */
+
+@font-face {
+  font-family: "Gowun Batang";
+  src: url("assets/gowunbatang.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gowun Batang";
+  src: url("assets/gowunbatang-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@property --wash-a { syntax: "<color>"; inherits: true; initial-value: #F5DEC4; }
+@property --wash-b { syntax: "<color>"; inherits: true; initial-value: #DFEAD9; }
+@property --wash-c { syntax: "<color>"; inherits: true; initial-value: #F2E4CC; }
+
+:root {
+  --canvas: #F6F0E6;
+  --paper: #FBF7EF;
+  --ink: #2E241C;
+  --ink-soft: #57483B;
+  --muted: #7B6A5A;
+  --hint: #6B5B4C;
+  --hairline: rgba(74, 54, 34, 0.14);
+  --hairline-strong: rgba(74, 54, 34, 0.25);
+  --emerald: #5C7A64;
+  --emerald-deep: #4A6351;
+  --emerald-ink: #3A5041;
+  --mint: #D8DFCE;
+  --mint-soft: #EFE8DA;
+  --terracotta: #B56547;
+  --card-glass: rgba(252, 248, 240, 0.78);
+  --card-border: rgba(74, 54, 34, 0.13);
+  --card-shadow: 0 14px 30px -24px rgba(74, 50, 28, 0.24), 0 1px 3px rgba(74, 50, 28, 0.04);
+  --card-shadow-hover: 0 18px 34px -22px rgba(74, 50, 28, 0.30), 0 2px 5px rgba(74, 50, 28, 0.05);
+  --btn-primary: linear-gradient(135deg, #4E6A56 0%, #3E5545 100%);
+  --btn-primary-ink: #FBF7EF;
+  --focus: #4A6351;
+  --wash-mix: 72%;
+  --wash-a: #F5DEC4;
+  --wash-b: #DFEAD9;
+  --wash-c: #F2E4CC;
+  --font-read: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  --font-display: "Gowun Batang", "Hahmlet", "Nanum Myeongjo", "Noto Serif KR", "AppleMyungjo", Georgia, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #191410;
+    --paper: #231C16;
+    --ink: #F2EAE0;
+    --ink-soft: #CEC2B4;
+    --muted: #A69788;
+    --hint: #BEB0A0;
+    --hairline: rgba(236, 218, 196, 0.14);
+    --hairline-strong: rgba(236, 218, 196, 0.26);
+    --emerald: #9AB8A1;
+    --emerald-deep: #B0CCAE;
+    --emerald-ink: #C5DCC3;
+    --mint: #3B493D;
+    --mint-soft: #2A241E;
+    --terracotta: #E09A7B;
+    --card-glass: rgba(35, 28, 22, 0.80);
+    --card-border: rgba(236, 218, 196, 0.13);
+    --card-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.65), 0 2px 4px rgba(0, 0, 0, 0.30);
+    --card-shadow-hover: 0 26px 46px -24px rgba(0, 0, 0, 0.70), 0 3px 6px rgba(0, 0, 0, 0.35);
+    --btn-primary: linear-gradient(135deg, #E2CEB5 0%, #CBB398 100%);
+    --btn-primary-ink: #241C14;
+    --focus: #DFC8AC;
+    --wash-mix: 22%;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--canvas);
+  transition: --wash-a 0.6s ease, --wash-b 0.6s ease, --wash-c 0.6s ease;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-read);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(62% 50% at 6% -8%, color-mix(in srgb, var(--wash-a) var(--wash-mix), transparent) 0%, transparent 72%),
+    radial-gradient(54% 46% at 100% 2%, color-mix(in srgb, var(--wash-b) var(--wash-mix), transparent) 0%, transparent 70%),
+    radial-gradient(72% 48% at 50% 108%, color-mix(in srgb, var(--wash-c) var(--wash-mix), transparent) 0%, transparent 72%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ── Stage ─────────────────────────────────────────────────── */
+
+.app {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 34px) clamp(16px, 4.5vw, 40px) calc(clamp(30px, 5vw, 50px) + env(safe-area-inset-bottom));
+}
+
+.view[hidden] { display: none !important; }
+.dir-card[hidden] { display: none !important; }
+.view.is-entering { animation: view-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes view-in {
+  from { transform: translateY(8px); }
+  to { transform: none; }
+}
+
+h1:focus, h2:focus { outline: none; }
+
+/* ── Buttons ───────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  font-family: var(--font-read);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, box-shadow 0.22s ease, background 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+}
+.btn:active { transform: scale(0.975); }
+.btn-primary {
+  background: var(--btn-primary);
+  color: var(--btn-primary-ink);
+  box-shadow: 0 14px 26px -14px rgba(25, 85, 68, 0.62);
+}
+.btn-primary:hover { filter: brightness(1.05); }
+.btn-ghost {
+  background: var(--card-glass);
+  border-color: var(--card-border);
+  color: var(--ink);
+  box-shadow: 0 12px 24px -20px rgba(20, 62, 50, 0.40);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.btn-ghost:hover { border-color: var(--emerald); }
+.btn-quiet {
+  background: transparent;
+  border-color: var(--hairline-strong);
+  color: var(--ink-soft);
+}
+.btn-quiet:hover { border-color: var(--ink-soft); color: var(--ink); }
+.btn:focus-visible,
+.chip:focus-visible,
+.mood-card:focus-visible,
+.dir-card:focus-visible,
+.skip-btn:focus-visible,
+.back-btn:focus-visible,
+.yt-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ── Step bar ──────────────────────────────────────────────── */
+
+.stepbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-bottom: clamp(6px, 1.6vw, 14px);
+}
+.stepbar[hidden] { display: none; }
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0 12px 0 6px;
+  margin-left: -6px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.back-btn:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); }
+.back-btn svg { width: 18px; height: 18px; }
+.progress { display: flex; align-items: center; gap: 6px; }
+.progress span {
+  display: block;
+  width: 20px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--hairline-strong);
+  transition: width 0.3s ease, background 0.3s ease, opacity 0.3s ease;
+}
+.progress span.done { background: var(--emerald); opacity: 0.7; }
+.progress span.now { width: 30px; background: var(--emerald-deep); }
+
+/* ── Intro ─────────────────────────────────────────────────── */
+
+.view-intro { display: flex; flex-direction: column; min-height: calc(100vh - 96px); min-height: calc(100dvh - 96px); }
+
+.brand { position: relative; z-index: 10; display: flex; align-items: center; gap: 10px; color: var(--ink); padding: 6px 0 12px; }
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+.brand-sep { width: 1px; height: 12px; background: var(--hairline-strong); }
+.brand-sub { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0.01em; }
+
+.intro-stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3.6vw, 28px);
+  padding-top: clamp(18px, 3vh, 32px);
+}
+
+.hero-art {
+  position: relative;
+  width: min(92vw, 390px);
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 2% 0;
+}
+.hero-halo,
+.hero-ring {
+  display: none;
+}
+.hero-img {
+  width: 100%;
+  mix-blend-mode: multiply;
+  filter: brightness(1.055) contrast(1.04) saturate(1.06);
+  -webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 52%, #000 48%, transparent 94%);
+  mask-image: radial-gradient(ellipse 76% 74% at 50% 52%, #000 48%, transparent 94%);
+  animation: hero-float 7s ease-in-out infinite alternate;
+  user-select: none;
+}
+@keyframes hero-float {
+  from { transform: translateY(2px); }
+  to { transform: translateY(-5px); }
+}
+
+.intro-copy { text-align: center; max-width: 520px; margin-inline: auto; }
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(30px, 7.6vw, 48px);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  margin: 0 0 12px;
+  word-break: keep-all;
+}
+.hero-sub {
+  margin: 0 auto 26px;
+  font-size: clamp(15.5px, 2vw, 17px);
+  line-height: 1.65;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.btn-hero {
+  min-width: min(100%, 250px);
+  min-height: 56px;
+  font-size: 17px;
+  border-radius: 18px;
+}
+.hero-hint { margin: 14px 0 0; font-size: 14px; color: var(--muted); word-break: keep-all; }
+
+@media (min-width: 880px) {
+  .view-intro { min-height: calc(100dvh - 110px); }
+  .intro-stage {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: clamp(28px, 5vw, 64px);
+  }
+  .intro-copy { order: 1; text-align: left; margin: 0; max-width: 460px; justify-self: start; }
+  .hero-art { order: 2; width: min(40vw, 430px); justify-self: end; }
+}
+
+/* ── Steps ─────────────────────────────────────────────────── */
+
+.view-step { max-width: 700px; margin-inline: auto; }
+.step-head {
+  text-align: center;
+  margin: clamp(6px, 2vw, 18px) auto clamp(20px, 4.2vw, 32px);
+  max-width: 520px;
+}
+.step-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(25px, 5.4vw, 34px);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin: 0 0 8px;
+  word-break: keep-all;
+}
+.step-sub {
+  margin: 0;
+  font-size: clamp(15px, 1.9vw, 16px);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+/* Step 1 — moods */
+.mood-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 640px) { .mood-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+
+.mood-card {
+  --m-accent: #2E8B6E;
+  --m-tint: #E7F3EC;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 2px;
+  min-height: 126px;
+  padding: 15px 15px 14px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+  background: linear-gradient(158deg, var(--m-tint) 0%, var(--card-glass) 70%);
+  box-shadow: var(--card-shadow);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.mood-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--m-accent) 55%, transparent);
+  box-shadow: var(--card-shadow-hover);
+}
+.mood-card:active { transform: scale(0.975); }
+.mood-card[aria-pressed="true"] {
+  border-color: var(--m-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--m-accent) 36%, transparent), var(--card-shadow);
+}
+.mood-glyph { width: 27px; height: 27px; color: var(--m-accent); margin-bottom: 10px; flex: none; }
+.mood-glyph svg { display: block; width: 100%; height: 100%; }
+.mood-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; color: var(--ink); word-break: keep-all; }
+.mood-hint { font-size: 13px; font-weight: 500; line-height: 1.48; color: var(--hint); word-break: keep-all; }
+
+.mood-bright { --m-accent: #BF6537; --m-tint: #FBEFE1; }
+.mood-low { --m-accent: #4C7396; --m-tint: #E9F0F7; }
+.mood-tired { --m-accent: #6B8769; --m-tint: #EDF1E6; }
+.mood-bored { --m-accent: #BF624B; --m-tint: #FBEAE3; }
+.mood-thinking { --m-accent: #676B9E; --m-tint: #ECEAF6; }
+.mood-easy { --m-accent: #2E8B6E; --m-tint: #E7F3EC; }
+
+@media (prefers-color-scheme: dark) {
+  .mood-bright { --m-accent: #E4A67B; --m-tint: #222A23; }
+  .mood-low { --m-accent: #93B8D6; --m-tint: #17252D; }
+  .mood-tired { --m-accent: #ABC4A8; --m-tint: #1C2721; }
+  .mood-bored { --m-accent: #E79D8A; --m-tint: #2A2121; }
+  .mood-thinking { --m-accent: #ABAEDD; --m-tint: #212133; }
+  .mood-easy { --m-accent: #78CFB2; --m-tint: #192A23; }
+}
+
+/* Step 2 — directions */
+.dir-list { display: flex; flex-direction: column; gap: 10px; max-width: 560px; margin: 0 auto; }
+.dir-card {
+  --d-accent: #2E8B6E;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 68px;
+  padding: 12px 14px 12px 16px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 18px;
+  border: 1px solid var(--card-border);
+  background: var(--card-glass);
+  box-shadow: var(--card-shadow);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.dir-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--d-accent) 55%, transparent);
+  box-shadow: var(--card-shadow-hover);
+}
+.dir-card:active { transform: scale(0.985); }
+.dir-card[aria-pressed="true"] {
+  border-color: var(--d-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--d-accent) 33%, transparent), var(--card-shadow);
+}
+.dir-glyph { flex: none; width: 28px; height: 28px; margin-left: 2px; color: var(--d-accent); }
+.dir-glyph svg { display: block; width: 100%; height: 100%; }
+.dir-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dir-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; color: var(--ink); word-break: keep-all; }
+.dir-hint { font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--hint); word-break: keep-all; }
+.dir-arrow { flex: none; width: 18px; height: 18px; color: var(--muted); opacity: 0.8; transition: transform 0.18s ease, color 0.18s ease; }
+.dir-card:hover .dir-arrow { transform: translateX(3px); color: var(--ink-soft); }
+
+.dir-energetic { --d-accent: #BF6537; }
+.dir-calm { --d-accent: #2E8B6E; }
+.dir-deep { --d-accent: #6267A3; }
+.dir-fresh { --d-accent: #2A8795; }
+.dir-confident { --d-accent: #A37727; }
+@media (prefers-color-scheme: dark) {
+  .dir-energetic { --d-accent: #E4A67B; }
+  .dir-calm { --d-accent: #7AD2B3; }
+  .dir-deep { --d-accent: #ABAEDD; }
+  .dir-fresh { --d-accent: #79C6D2; }
+  .dir-confident { --d-accent: #D9B566; }
+}
+
+/* Step 3 — 2×4 texture card grid matching Step 1 */
+.texture-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.tex-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  min-height: 92px;
+  padding: 15px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+  background: var(--card-glass);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px -20px rgba(20, 62, 50, 0.35);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.tex-card:hover { border-color: var(--emerald); transform: translateY(-2px); }
+.tex-card:active { transform: scale(0.975); }
+.tex-card[aria-pressed="true"] { background: var(--emerald-deep); border-color: var(--emerald-deep); color: #FFFFFF; }
+.tex-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+.tex-hint { font-size: 12.5px; line-height: 1.4; color: var(--muted); word-break: keep-all; }
+.tex-card[aria-pressed="true"] .tex-hint { color: rgba(255, 255, 255, 0.8); }
+.tex-skip-card {
+  background: color-mix(in srgb, var(--mint-soft) 72%, var(--card-glass));
+  border-color: color-mix(in srgb, var(--emerald) 32%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .tex-card[aria-pressed="true"] { color: #0E241D; }
+  .tex-card[aria-pressed="true"] .tex-hint { color: rgba(14, 36, 29, 0.78); }
+}
+
+/* ── Result ────────────────────────────────────────────────── */
+
+.result-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.result-art { width: 100%; }
+
+.mixtape {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  padding-right: 0;
+}
+.mixtape-vinyl { display: none; }
+
+/* 6 watercolor album sleeves — one bespoke cover per mood.
+   Focal watercolor scene sits on the right ~42%; the left ~58% stays an open
+   wash with a directional scrim so the serif line always clears 4.5:1. */
+.mixtape-sleeve {
+  --s-bg: url('assets/bg-easy.webp');
+  --s-ink: #232E27;
+  --s-scrim: 250, 245, 234;
+  --s-scrim-a: 0.80;
+  position: relative;
+  z-index: 1;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 14px 18px;
+  border-radius: 20px;
+  overflow: hidden;
+  color: var(--s-ink);
+  border: 1px solid rgba(24, 42, 38, 0.14);
+  background-color: #EDE8D9;
+  background-image: var(--s-bg);
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  box-shadow: 0 20px 36px -24px rgba(18, 54, 44, 0.50), 0 1px 3px rgba(18, 54, 44, 0.06);
+}
+.mixtape-sleeve::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(var(--s-scrim), calc(var(--s-scrim-a) + 0.08)) 0%,
+    rgba(var(--s-scrim), var(--s-scrim-a)) 42%,
+    rgba(var(--s-scrim), calc(var(--s-scrim-a) * 0.92)) 58%,
+    rgba(var(--s-scrim), calc(var(--s-scrim-a) * 0.42)) 68%,
+    rgba(var(--s-scrim), 0) 80%);
+}
+.mixtape-sleeve[data-mood="bright"] { --s-bg: url('assets/bg-bright.webp'); --s-ink: #173028; --s-scrim: 250, 247, 234; --s-scrim-a: 0.80; }
+.mixtape-sleeve[data-mood="low"] { --s-bg: url('assets/bg-low.webp'); --s-ink: #F3F6FA; --s-scrim: 8, 16, 30; --s-scrim-a: 0.74; }
+.mixtape-sleeve[data-mood="tired"] { --s-bg: url('assets/bg-tired.webp'); --s-ink: #FBF2E4; --s-scrim: 20, 14, 28; --s-scrim-a: 0.72; }
+.mixtape-sleeve[data-mood="bored"] { --s-bg: url('assets/bg-bored.webp'); --s-ink: #321B17; --s-scrim: 253, 241, 234; --s-scrim-a: 0.80; }
+.mixtape-sleeve[data-mood="thinking"] { --s-bg: url('assets/bg-thinking.webp'); --s-ink: #F2EEF9; --s-scrim: 32, 24, 62; --s-scrim-a: 0.90; }
+.mixtape-sleeve[data-mood="easy"] { --s-bg: url('assets/bg-easy.webp'); --s-ink: #232E27; --s-scrim: 250, 245, 234; --s-scrim-a: 0.80; }
+
+.cover-top, .cover-mid, .cover-bottom { position: relative; z-index: 1; }
+.cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+.cover-runtime {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgb(var(--s-scrim));
+  color: var(--s-ink);
+  box-shadow: 0 2px 6px rgba(10, 22, 18, 0.10);
+}
+.cover-mid { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 0; }
+.cover-mood {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(16.5px, 4.2vw, 20.5px);
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  margin: 0;
+  word-break: keep-all;
+  max-width: 60%;
+}
+.cover-direction { display: none; }
+.cover-texture { display: none; }
+.cover-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+.cover-brand {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+.result-main { min-width: 0; }
+.result-head { text-align: center; margin-bottom: 14px; }
+.result-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.count-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(251, 246, 236, 0.7);
+}
+.count-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-read);
+  font-size: 13.5px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.count-btn .count-time {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+.count-btn[aria-pressed="true"] {
+  background: #4F3E31;
+  color: #FBF6EE;
+}
+.count-btn[aria-pressed="true"] .count-time {
+  color: #FBF6EE;
+  opacity: 0.82;
+}
+@media (prefers-color-scheme: dark) {
+  .count-switcher { background: rgba(35, 28, 22, 0.7); }
+  .count-btn[aria-pressed="true"] { background: #E2CEB5; color: #241C14; }
+  .count-btn[aria-pressed="true"] .count-time { color: #241C14; opacity: 0.78; }
+}
+.result-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(23px, 4.6vw, 29px);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin: 0 0 6px;
+  word-break: keep-all;
+}
+.result-count {
+  font-family: var(--font-read);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-left: 6px;
+  vertical-align: 2px;
+}
+.result-summary {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.track-list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 2px 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline-strong);
+}
+.track {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 14px 4px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.track-no {
+  min-width: 24px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 15.5px;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.track-info { min-width: 0; }
+.track-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.track-meta {
+  margin: 3px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 4px;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.track-dur { color: var(--muted); font-variant-numeric: tabular-nums; }
+.track-sep { color: var(--hairline-strong); }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.pill-high { background: #F8E3D9; color: #8A3B22; }
+.pill-mid { background: #E1F1E8; color: #1E5B45; }
+.pill-low { background: #E4EDF4; color: #2C4F68; }
+@media (prefers-color-scheme: dark) {
+  .pill-high { background: #3A261F; color: #F3B79E; }
+  .pill-mid { background: #1B3329; color: #9FE0C8; }
+  .pill-low { background: #1C2C38; color: #B5D3EC; }
+}
+.yt-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 38px;
+  min-width: 86px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(252, 248, 240, 0.78);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.yt-link:hover { background: #4F3E31; border-color: #4F3E31; color: #FBF6EE; }
+.yt-link:active { transform: scale(0.96); }
+.yt-link .arrow { font-size: 12px; line-height: 1; transform: translateY(-0.5px); opacity: 0.8; }
+@media (prefers-color-scheme: dark) {
+  .yt-link { background: rgba(35, 28, 22, 0.75); color: var(--ink); }
+  .yt-link:hover { background: #E2CEB5; border-color: #E2CEB5; color: #241C14; }
+}
+
+.result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+#rerollBtn { flex: 1 1 180px; }
+#copyToggle { flex: 1 1 150px; }
+#restartBtn { flex: 1 1 136px; }
+#copyToggle[aria-expanded="true"] { border-color: var(--emerald); color: var(--emerald-ink); }
+
+.copy-box { margin-top: 14px; }
+.copy-box[hidden] { display: none; }
+.copy-caption { margin: 0 0 8px; font-size: 14px; font-weight: 500; color: var(--ink-soft); }
+.copy-text {
+  display: block;
+  width: 100%;
+  min-height: 220px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-read);
+  font-size: 14px;
+  line-height: 1.7;
+  resize: vertical;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.copy-text:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
+.copy-text::selection { background: #CFEBDF; color: #172623; }
+@media (prefers-color-scheme: dark) {
+  .copy-text::selection { background: #2F6654; color: #F2F8F5; }
+}
+
+.result-foot { margin: 16px 0 0; text-align: center; font-size: 13.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.result-foot strong { color: var(--ink-soft); font-weight: 700; }
+.studio-credit { margin: 18px 0 0; text-align: center; }
+.studio-link {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 0.72;
+  padding: 6px 8px;
+  border-bottom: 1px solid transparent;
+  transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.studio-link:hover { opacity: 1; color: var(--ink); border-bottom-color: var(--hairline-strong); }
+
+@media (min-width: 640px) and (max-width: 919px) {
+  .result-art { max-width: 540px; margin-inline: auto; }
+}
+
+@media (min-width: 920px) {
+  .result-grid {
+    grid-template-columns: minmax(0, 388px) minmax(0, 1fr);
+    gap: clamp(26px, 4.5vw, 52px);
+    align-items: start;
+  }
+  .result-art { position: sticky; top: 22px; }
+  .mixtape { max-width: 420px; }
+  .result-head { text-align: left; margin-bottom: 18px; }
+  .result-foot { text-align: left; }
+  .studio-credit { text-align: left; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero-img {
+    mix-blend-mode: normal;
+    border-radius: 26px;
+    filter: brightness(0.95) drop-shadow(0 20px 26px rgba(0, 0, 0, 0.45));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="stepbar" id="stepbar" hidden>
+    <button class="back-btn" id="backBtn" type="button" aria-label="뒤로 가기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+      <span>뒤로</span>
+    </button>
+    <div class="progress" id="progress" role="progressbar" aria-label="진행 단계" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="1 / 4 · 기분 고르기">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- ── Intro ─────────────────────────────────────────────── -->
+  <section class="view view-intro" id="view-intro" aria-labelledby="introTitle">
+    <div class="brand">
+      <span class="brand-name">Mint Viento</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-sub">무드 플레이어</span>
+    </div>
+
+    <div class="intro-stage">
+      <div class="hero-art" aria-hidden="true">
+        <span class="hero-halo"></span>
+        <span class="hero-ring"></span>
+        <img class="hero-img" src="assets/turntable.webp" width="760" height="553" alt="" draggable="false">
+      </div>
+
+      <div class="intro-copy">
+        <h1 class="hero-title" id="introTitle" tabindex="-1">지금 기분에 맞는 음악</h1>
+        <p class="hero-sub">290곡 중 지금 기분에 맞는 5곡 또는 10곡을 골라 드려요</p>
+        <button class="btn btn-primary btn-hero" id="startBtn" type="button">시작하기</button>
+        <p class="hero-hint">세 가지만 고르면 돼요. 오래 걸리지 않아요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Step 1: mood ──────────────────────────────────────── -->
+  <section class="view view-step" id="view-step1" aria-labelledby="step1Title" hidden>
+    <header class="step-head">
+      <h2 class="step-title" id="step1Title" tabindex="-1">지금 기분은 어때요?</h2>
+      <p class="step-sub">가장 가까운 마음 하나를 골라 주세요.</p>
+    </header>
+
+    <div class="mood-grid" role="group" aria-labelledby="step1Title">
+      <button type="button" class="mood-card mood-bright" id="mood-bright" data-mood="bright" aria-pressed="false">
+        <span class="mood-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+        </span>
+        <span class="mood-name">밝고 가벼운</span>
+        <span class="mood-hint">바람이 잘 통하는 기분</span>
+      </button>
+
+      <button type="button" class="mood-card mood-low" id="mood-low" data-mood="low" aria-pressed="false">
+        <span class="mood-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3.5c2.6 3.6 4.3 5.8 4.3 8.3a4.3 4.3 0 0 1-8.6 0c0-2.5 1.7-4.7 4.3-8.3Z"/><path d="M7.5 19.2c1.5 0 1.5.9 3 .9s1.5-.9 3-.9 1.5.9 3 .9"/></svg>
+        </span>
+        <span class="mood-name">조금 가라앉은</span>
+        <span class="mood-hint">가만히 있어도 마음이 무거운 날</span>
+      </button>
+
+      <button type="button" class="mood-card mood-tired" id="mood-tired" data-mood="tired" aria-pressed="false">
+        <span class="mood-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19.2 14.2A7.6 7.6 0 1 1 9.8 4.8a5.9 5.9 0 0 0 9.4 9.4Z"/><circle cx="17.4" cy="4.9" r="0.7" fill="currentColor" stroke="none"/><circle cx="20.1" cy="8" r="0.55" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="mood-name">지치고 피곤한</span>
+        <span class="mood-hint">몸도 마음도 무거울 때</span>
+      </button>
+
+      <button type="button" class="mood-card mood-bored" id="mood-bored" data-mood="bored" aria-pressed="false">
+        <span class="mood-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.2" stroke-dasharray="2.2 2.9"/><path d="M12 8.2l3.4 3.8-3.4 3.8M15.4 12H8.4"/></svg>
+        </span>
+        <span class="mood-name">심심하고 답답한</span>
+        <span class="mood-hint">같은 하루가 지겹고 뭔가 당길 때</span>
+      </button>
+
+      <button type="button" class="mood-card mood-thinking" id="mood-thinking" data-mood="thinking" aria-pressed="false">
+        <span class="mood-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12.0 11.1 L12.5 10.9 L13.1 11.0 L13.7 11.5 L14.1 12.2 L14.0 13.2 L13.5 14.2 L12.5 14.9 L11.2 15.1 L9.8 14.8 L8.6 13.8 L7.9 12.2 L7.9 10.4 L8.7 8.7 L10.2 7.3 L12.3 6.7 L14.6 7.1 L16.6 8.4 L18.0 10.5 L18.3 13.2 L17.6 15.8 L15.6 18.0 L12.9 19.3 L9.7 19.3 L6.8 17.9 L4.5 15.4 L3.5 12.0"/></svg>
+        </span>
+        <span class="mood-name">생각이 많은</span>
+        <span class="mood-hint">머릿속이 저절로 복잡해질 때</span>
+      </button>
+
+      <button type="button" class="mood-card mood-easy" id="mood-easy" data-mood="easy" aria-pressed="false">
+        <span class="mood-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.2 9.4 L4.1 10.2 L5.0 10.9 L5.8 11.2 L6.7 11.1 L7.6 10.7 L8.5 10.0 L9.4 9.1 L10.2 8.3 L11.1 7.8 L12.0 7.6 L12.9 7.8 L13.8 8.3 L14.6 9.1 L15.5 10.0 L16.4 10.7 L17.3 11.1 L18.2 11.2 L19.0 10.9 L19.9 10.2 L20.8 9.4"/><path d="M5.2 14.4 L5.9 15.2 L6.6 15.9 L7.2 16.2 L7.9 16.1 L8.6 15.7 L9.3 15.0 L10.0 14.1 L10.6 13.3 L11.3 12.8 L12.0 12.6 L12.7 12.8 L13.4 13.3 L14.0 14.1 L14.7 15.0 L15.4 15.7 L16.1 16.1 L16.8 16.2 L17.4 15.9 L18.1 15.2 L18.8 14.4"/></svg>
+        </span>
+        <span class="mood-name">그냥 무난하게</span>
+        <span class="mood-hint">특별할 것도 없이 평범한 하루</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ── Step 2: direction ─────────────────────────────────── -->
+  <section class="view view-step" id="view-step2" aria-labelledby="step2Title" hidden>
+    <header class="step-head">
+      <h2 class="step-title" id="step2Title" tabindex="-1">어떤 쪽으로 데려다 줄까요?</h2>
+      <p class="step-sub">지금 마음이 가는 방향 하나를 골라 주세요.</p>
+    </header>
+
+    <div class="dir-list" role="group" aria-labelledby="step2Title">
+      <button type="button" class="dir-card dir-energetic" id="dir-energetic" data-dir="energetic" aria-pressed="false">
+        <span class="dir-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 15.5l4.6-4.6 3 3L19 7.1"/><path d="M14.6 7.2H19v4.4"/></svg>
+        </span>
+        <span class="dir-text">
+          <span class="dir-name">활기차고 신나게</span>
+          <span class="dir-hint">기분을 한번 끌어올리고 싶을 때</span>
+        </span>
+        <svg class="dir-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+      </button>
+
+      <button type="button" class="dir-card dir-calm" id="dir-calm" data-dir="calm" aria-pressed="false">
+        <span class="dir-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.2 9.6 L4.1 10.6 L5.0 11.2 L5.8 11.2 L6.7 10.6 L7.6 9.6 L8.5 8.6 L9.4 8.0 L10.2 8.0 L11.1 8.6 L12.0 9.6 L12.9 10.6 L13.8 11.2 L14.6 11.2 L15.5 10.6 L16.4 9.6 L17.3 8.6 L18.2 8.0 L19.0 8.0 L19.9 8.6 L20.8 9.6"/><path d="M3.2 15.7 L4.1 16.3 L5.0 16.2 L5.8 15.5 L6.7 14.5 L7.6 13.5 L8.5 12.9 L9.4 13.0 L10.2 13.7 L11.1 14.7 L12.0 15.7 L12.9 16.3 L13.8 16.2 L14.6 15.5 L15.5 14.5 L16.4 13.5 L17.3 12.9 L18.2 13.0 L19.0 13.7 L19.9 14.7 L20.8 15.7"/></svg>
+        </span>
+        <span class="dir-text">
+          <span class="dir-name">편안하고 차분하게</span>
+          <span class="dir-hint">숨을 고르고 싶을 때</span>
+        </span>
+        <svg class="dir-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+      </button>
+
+      <button type="button" class="dir-card dir-deep" id="dir-deep" data-dir="deep" aria-pressed="false">
+        <span class="dir-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="dir-text">
+          <span class="dir-name">감정에 깊이 빠져들기</span>
+          <span class="dir-hint">가만히 감정에 잠기고 싶을 때</span>
+        </span>
+        <svg class="dir-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+      </button>
+
+      <button type="button" class="dir-card dir-fresh" id="dir-fresh" data-dir="fresh" aria-pressed="false">
+        <span class="dir-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2.8c.8 5.2 3.4 7.8 8.4 8.7v1c-5 .9-7.6 3.5-8.4 8.7-.8-5.2-3.4-7.8-8.4-8.7v-1c5-.9 7.6-3.5 8.4-8.7Z"/><circle cx="18.8" cy="5.4" r="0.9" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="dir-text">
+          <span class="dir-name">새로운 자극과 영감</span>
+          <span class="dir-hint">낯선 소리로 머리를 환기하고 싶을 때</span>
+        </span>
+        <svg class="dir-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+      </button>
+
+      <button type="button" class="dir-card dir-confident" id="dir-confident" data-dir="confident" aria-pressed="false">
+        <span class="dir-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L12 16.7 6.4 20l1.4-6.2L3 9.5l6.4-.6L12 3Z"/></svg>
+        </span>
+        <span class="dir-text">
+          <span class="dir-name">자신감 있고 당당하게</span>
+          <span class="dir-hint">어깨를 펴고 나가고 싶을 때</span>
+        </span>
+        <svg class="dir-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ── Step 3: texture ───────────────────────────────────── -->
+  <section class="view view-step" id="view-step3" aria-labelledby="step3Title" hidden>
+    <header class="step-head">
+      <h2 class="step-title" id="step3Title" tabindex="-1">원하는 결이 있나요?</h2>
+      <p class="step-sub">끌리는 결 하나를 골라도 좋고, 정 못 고르겠으면 그냥 넘어가도 괜찮아요.</p>
+    </header>
+
+    <div class="texture-grid" role="group" aria-labelledby="step3Title">
+      <button type="button" class="tex-card tex-chip" id="tex-quiet" data-tex="quiet" aria-pressed="false">
+        <span class="tex-name">잔잔한</span>
+        <span class="tex-hint">조용히 머무는 소리</span>
+      </button>
+      <button type="button" class="tex-card tex-chip" id="tex-warm" data-tex="warm" aria-pressed="false">
+        <span class="tex-name">따뜻한</span>
+        <span class="tex-hint">포근하고 부드러운 온도</span>
+      </button>
+      <button type="button" class="tex-card tex-chip" id="tex-exotic" data-tex="exotic" aria-pressed="false">
+        <span class="tex-name">이국적</span>
+        <span class="tex-hint">낯선 리듬과 악기</span>
+      </button>
+      <button type="button" class="tex-card tex-chip" id="tex-dreamy" data-tex="dreamy" aria-pressed="false">
+        <span class="tex-name">몽환적</span>
+        <span class="tex-hint">천천히 번지는 공기</span>
+      </button>
+      <button type="button" class="tex-card tex-chip" id="tex-groovy" data-tex="groovy" aria-pressed="false">
+        <span class="tex-name">그루브</span>
+        <span class="tex-hint">몸이 반응하는 비트</span>
+      </button>
+      <button type="button" class="tex-card tex-chip" id="tex-story" data-tex="story" aria-pressed="false">
+        <span class="tex-name">스토리</span>
+        <span class="tex-hint">장면이 그려지는 가사</span>
+      </button>
+      <button type="button" class="tex-card tex-chip" id="tex-exp" data-tex="exp" aria-pressed="false">
+        <span class="tex-name">실험적</span>
+        <span class="tex-hint">예상을 빗나가는 결</span>
+      </button>
+      <button type="button" class="tex-card tex-skip-card" id="tex-skip" aria-pressed="false">
+        <span class="tex-name">자유 믹스</span>
+        <span class="tex-hint">결 가리지 않고 고르기</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ── Result ────────────────────────────────────────────── -->
+  <section class="view view-result" id="view-result" aria-labelledby="resultTitle" hidden>
+    <div class="result-grid">
+      <div class="result-art">
+        <div class="mixtape" id="mixtape">
+          <span class="mixtape-vinyl" aria-hidden="true"></span>
+          <article class="mixtape-sleeve" id="mixtapeSleeve" data-mood="easy" aria-label="오늘의 플레이리스트 커버">
+            <div class="cover-top">
+              <span class="cover-side" id="coverSide">SIDE A · 5 TRACKS</span>
+              <time class="cover-runtime" id="coverRuntime" aria-label="총 재생시간">0:00</time>
+            </div>
+            <div class="cover-mid">
+              <p class="cover-mood" id="coverMood"></p>
+              <p class="cover-direction" id="coverDirection"></p>
+              <span class="cover-texture" id="coverTexture"></span>
+            </div>
+            <div class="cover-bottom">
+              <span class="cover-brand">Mint Viento</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="result-main">
+        <header class="result-head" id="resultHead">
+          <div class="result-head-row">
+            <h2 class="result-title" id="resultTitle" tabindex="-1">맞춤 플레이리스트 <span class="result-count" id="resultCount">5곡</span></h2>
+            <div class="count-switcher" role="group" aria-label="추천 곡 수 선택 · 5곡 약 15분, 10곡 약 30분">
+              <button class="count-btn" type="button" data-count="5" aria-pressed="true" aria-label="5곡, 약 15분"><span class="count-num">5곡</span><span class="count-time">약 15분</span></button>
+              <button class="count-btn" type="button" data-count="10" aria-pressed="false" aria-label="10곡, 약 30분"><span class="count-num">10곡</span><span class="count-time">약 30분</span></button>
+            </div>
+          </div>
+          <p class="result-summary" id="resultSummary"></p>
+        </header>
+
+        <ol class="track-list" id="trackList"></ol>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" id="rerollBtn" type="button">다시 추천받기</button>
+          <button class="btn btn-ghost" id="copyToggle" type="button" aria-expanded="false" aria-controls="copyBox">목록 보기/복사</button>
+          <button class="btn btn-quiet" id="restartBtn" type="button">처음부터 다시</button>
+        </div>
+
+        <div class="copy-box" id="copyBox" hidden>
+          <p class="copy-caption">길게 눌러 전체 복사할 수 있어요</p>
+          <textarea class="copy-text" id="copyText" readonly rows="12" spellcheck="false" aria-label="플레이리스트 목록과 유튜브 링크"></textarea>
+        </div>
+
+        <p class="result-foot">곡 옆 <strong>YouTube</strong>를 누르면 유튜브에서 열려요.</p>
+        <p class="studio-credit"><a class="studio-link" href="https://www.etsy.com/shop/MintVientoStudio" target="_blank" rel="noopener noreferrer">Mint Viento Studio</a></p>
+      </div>
+    </div>
+  </section>
+
+  <p class="sr-only" id="liveStatus" aria-live="polite"></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TRACKS = [{"no":"No.001","title":"Adventure","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:32","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=HjURd18mRtY"},{"no":"No.002","title":"Glimpse","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:06","exps":["새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=_-GKkCH4FC8"},{"no":"No.004","title":"Bali dreams","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:33","exps":["새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=o_nPUYlgNyM"},{"no":"No.005","title":"Marrakesh maze","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:35","exps":["감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=3RCFxJnRRU4"},{"no":"No.006","title":"Sands of Zanzibar","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:42","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=hlx-C9kithU"},{"no":"No.007","title":"Whispers of the dune","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"","exps":["새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=i9uYCl037Rs"},{"no":"No.008","title":"Lost in Neon Dreams","artist":"Mint Viento","energy":"높음","lang":"EN","duration":"3:04","exps":["감정에 깊이 빠져들기","자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=dJqfFEB8OL8"},{"no":"No.009","title":"Chasing Horizons","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:50","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=Qb9BmtyynOk"},{"no":"No.010","title":"Heartbeat Rush","artist":"Mint Viento","energy":"높음","lang":"EN","duration":"3:49","exps":["자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=guLXsoedqS0"},{"no":"No.012","title":"Rainy Day Melodies","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:40","exps":["자신감 있고 당당하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=oNT_12tF_5A"},{"no":"No.013","title":"We are the light","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:09","exps":["새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=OYUTTQEZKNU"},{"no":"No.014","title":"Balloon Odyssey","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:02","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=PGojBm2mgLU"},{"no":"No.016","title":"Llama Eterna","artist":"Mint Viento","energy":"높음","lang":"ES","duration":"3:08","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":true,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=bcQkUJhut7Y"},{"no":"No.017","title":"With You","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:42","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=kJKzilFNRTU"},{"no":"No.018","title":"Someday","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:02","exps":["감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=rog-gMQpPVg"},{"no":"No.019","title":"The Voice That Won't Fade","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":true,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=B47Yq7qyDgk"},{"no":"No.024","title":"눈물의 강","artist":"Mint Viento","energy":"중간","lang":"KR","duration":"3:19","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":true,"groovy":false,"story":false,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=AXQI1MAb92Q"},{"no":"No.025","title":"Ritmo y Vida","artist":"Mint Viento","energy":"높음","lang":"ES","duration":"2:53","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":true,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=UyyaKAAB_JA"},{"no":"No.026","title":"Goa Sunshine","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"4:00","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=mAvvNIClnaM"},{"no":"No.027","title":"Fuego Eterno","artist":"Mint Viento","energy":"높음","lang":"ES","duration":"2:38","exps":["감정에 깊이 빠져들기","자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":true,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=ncDkZ4Svxg8"},{"no":"No.028","title":"Scattered Giants","artist":"Mint Viento","energy":"중간","lang":"미확인","duration":"","exps":["새로운 자극과 영감","자신감 있고 당당하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":true,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=ERMM_0hJjD4"},{"no":"No.031","title":"Holi Rang","artist":"Mint Viento","energy":"높음","lang":"HI","duration":"","exps":["활기차고 신나게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=E1tnjxDEKLE"},{"no":"No.032","title":"The Hundred-Year Nights","artist":"Mint Viento","energy":"낮음","lang":"미확인","duration":"","exps":["감정에 깊이 빠져들기","새로운 자극과 영감"],"flags":{"quiet":true,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=5UMMCitm4PU"},{"no":"No.033","title":"Kindness Grows","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:24","exps":["편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=vaGfdJAXLj4"},{"no":"No.034","title":"Desert Rise","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:15","exps":["편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=LIREg9vLpbI"},{"no":"No.035","title":"Arabian Nights","artist":"Mint Viento","energy":"높음","lang":"EN","duration":"3:03","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=xJTwi8hsSmI"},{"no":"No.036","title":"Bijli Bjili","artist":"Tajra","energy":"높음","lang":"HI","duration":"","exps":["활기차고 신나게","자신감 있고 당당하게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=jmK4THRxwK4"},{"no":"No.038","title":"Pyar Ka Jaadu","artist":"Tajra","energy":"중간","lang":"HI","duration":"","exps":["편안하고 차분하게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=OdN5rQFGIKo"},{"no":"No.039","title":"Safar","artist":"Tajra","energy":"낮음","lang":"HI","duration":"4:00","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":true,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=LDP6CIlpSVI"},{"no":"No.041","title":"Raat Ki Hawa","artist":"Tajra","energy":"높음","lang":"HI","duration":"2:22","exps":["새로운 자극과 영감","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=jON2RngebGc"},{"no":"No.043","title":"Storms and Stars","artist":"Mint Viento","energy":"높음","lang":"EN","duration":"","exps":["활기차고 신나게","자신감 있고 당당하게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":true,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=OsNT-KaZ1Yo"},{"no":"No.045","title":"Healing","artist":"Soluna","energy":"낮음","lang":"EN","duration":"2:01","exps":["편안하고 차분하게"],"flags":{"quiet":true,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=YsHYNcX3muU"},{"no":"No.047","title":"Lullaby","artist":"Soluna","energy":"낮음","lang":"Instrumental","duration":"4:00","exps":["편안하고 차분하게"],"flags":{"quiet":true,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=psImY3stZ-k"},{"no":"No.048","title":"Yoga & Peace","artist":"Soluna","energy":"낮음","lang":"Instrumental","duration":"2:40","exps":["편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=VlGQ75Y6Ynw"},{"no":"No.049","title":"Morning Yoga","artist":"Soluna","energy":"낮음","lang":"Instrumental","duration":"1:23","exps":["편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=Lbzr7N4xjKA"},{"no":"No.050","title":"Mint Viento","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"1:20","exps":["새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=jeavVTwq_Yc"},{"no":"No.051","title":"With You, Always","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:16","exps":["감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=GusNzOW4f9o"},{"no":"No.052","title":"Sob o Céu Azul","artist":"Mint Viento","energy":"낮음","lang":"PT","duration":"3:24","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=56n_n9IIMos"},{"no":"No.053","title":"커피 한 잔","artist":"Melo","energy":"낮음","lang":"KR","duration":"2:40","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=Id56tg4hOo4"},{"no":"No.054","title":"디저트 러버","artist":"Melo","energy":"높음","lang":"KR","duration":"2:40","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=53pmAgD-pck"},{"no":"No.055","title":"비빔밥","artist":"Melo","energy":"높음","lang":"KR","duration":"1:44","exps":["자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":true,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=RXRzraGd4N8"},{"no":"No.056","title":"비빔비빔,비빔냉면","artist":"Melo","energy":"높음","lang":"KR","duration":"","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=zDc4aqqeA0A"},{"no":"No.057","title":"여름날 수박 화채","artist":"Melo","energy":"높음","lang":"KR","duration":"","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=UlxvtmZq9aU"},{"no":"No.058","title":"내 사랑 떡볶이","artist":"Melo","energy":"높음","lang":"KR","duration":"","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=Mjx6p1m7dvo"},{"no":"No.059","title":"김치전 VS. 파전","artist":"Melo","energy":"높음","lang":"KR","duration":"","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=vKC10B9UIYA"},{"no":"No.060","title":"한 살 더, 미역국","artist":"Melo","energy":"높음","lang":"KR","duration":"","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=ckvS5WAffHg"},{"no":"No.061","title":"파스타 러브","artist":"Melo","energy":"높음","lang":"KR","duration":"","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=kv472JUEKfY"},{"no":"No.063","title":"봄을 걸어","artist":"Melo","energy":"중간","lang":"KR","duration":"2:18","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=-oXHAQzJ6y8"},{"no":"No.064","title":"Into the Blue","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:16","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":true,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=EoJThSNTWE4"},{"no":"No.065","title":"Java Adventure","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:00","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=F1jfzShtTRg"},{"no":"No.066","title":"I Am More","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:24","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=CUDRw1159O4"},{"no":"No.067","title":"스위트홈","artist":"Melo","energy":"중간","lang":"KR","duration":"","exps":["활기차고 신나게","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=VNw23l41foc"},{"no":"No.069","title":"Nuestro Camino","artist":"Mint Viento","energy":"중간","lang":"ES","duration":"3:29","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","자신감 있고 당당하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=1Q-A9JRdjJg"},{"no":"No.073","title":"Safe in the Sunset","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"","exps":["편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=EUG6SOqSCW0"},{"no":"No.074","title":"Gentle Breeze","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=J_j13s_BkqU"},{"no":"No.076","title":"Lighthouse Dreams","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:19","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=8_IEQNTwvLE"},{"no":"No.077","title":"Birthday Banger","artist":"Mint Viento","energy":"높음","lang":"EN","duration":"2:55","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=h_r4-TaYBiI"},{"no":"No.078","title":"The Lemonade Sky","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:22","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=IPc8MmHmA0g"},{"no":"No.079","title":"여름,외쳐!","artist":"Melo","energy":"높음","lang":"KR","duration":"","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":true,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=1z7wIkKj-e4"},{"no":"No.080","title":"Paradise Breeze","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:16","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=qAqMq1NcT9E"},{"no":"No.081","title":"Hey Sugar","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:30","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=WXpBTGGL2cY"},{"no":"No.082","title":"봄이다 봄이다","artist":"Melo","energy":"중간","lang":"KR","duration":"","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=GalYpt4McZ4"},{"no":"No.083","title":"짜장면, 오늘은 블랙데이","artist":"Melo","energy":"높음","lang":"KR","duration":"","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=elofgyOew54"},{"no":"No.084","title":"One Way Around the World","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"","exps":["새로운 자극과 영감","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=4vrJuFZugyE"},{"no":"No.085","title":"Tarde de Abril","artist":"Mint Viento","energy":"중간","lang":"ES","duration":"2:30","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=kR0_0VmHOqM"},{"no":"No.086","title":"엄마는 알지","artist":"Melo","energy":"중간","lang":"KR","duration":"2:52","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=hV_mtK85zpo"},{"no":"No.087","title":"Here I Am Now","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:49","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=bcIx-S2LYtM"},{"no":"No.088","title":"Moonlit Swim","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:18","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=MAFmEl80XtU"},{"no":"No.089","title":"Masala Masala","artist":"Tajra","energy":"높음","lang":"HI","duration":"2:49","exps":["새로운 자극과 영감","자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=p1hpQU5iwkM"},{"no":"No.090","title":"Where You Were","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:12","exps":["감정에 깊이 빠져들기","새로운 자극과 영감"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":true,"groovy":true,"story":false,"bold":false,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=oP-tkpDposw"},{"no":"No.091","title":"Moonlight and Petals","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"2:52","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=66GnFcdkRNQ"},{"no":"No.092","title":"Trip to the Universe","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:31","exps":["새로운 자극과 영감","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=pyD2RYoTzxg"},{"no":"No.093","title":"Gimbap Groove","artist":"Melo","energy":"높음","lang":"EN","duration":"2:04","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=csV7b24P-HY"},{"no":"No.094","title":"Breaking Us Apart","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:25","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=OD62g6ik64s"},{"no":"No.095","title":"Earth, Our Home","artist":"Mint Viento","energy":"높음","lang":"EN","duration":"2:40","exps":["자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=K-EVo5cQpCg"},{"no":"No.096","title":"We Are One","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:30","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=mBR9bwVZY0s"},{"no":"No.097","title":"고양이 집사","artist":"Melo","energy":"높음","lang":"KR","duration":"2:39","exps":["자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":true,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=413h9omsXL4"},{"no":"No.098","title":"Flame","artist":"Tajra","energy":"높음","lang":"HI","duration":"","exps":["활기차고 신나게","자신감 있고 당당하게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=klVVwOcgSuE"},{"no":"No.100","title":"Festival Weapon","artist":"Tajra","energy":"중간","lang":"PA","duration":"3:47","exps":["새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=iT61fs_F17s"},{"no":"No.101","title":"Raat Ki Baat","artist":"Tajra","energy":"높음","lang":"HI","duration":"4:00","exps":["감정에 깊이 빠져들기","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=UOIhiUi2sy4"},{"no":"No.102","title":"La Última Mirada","artist":"Solaira","energy":"중간","lang":"ES","duration":"2:31","exps":["새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=pkexMVqeK-c"},{"no":"No.103","title":"Dhoom Dhadak Ke Dil Barse","artist":"Tajra","energy":"높음","lang":"HI","duration":"4:00","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=nOnvNr_D-NQ"},{"no":"No.104","title":"Bailando Sin Parar","artist":"Mint Viento","energy":"높음","lang":"ES","duration":"3:12","exps":["감정에 깊이 빠져들기","자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":true,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=oyc8UaQ32mc"},{"no":"No.106","title":"You Are My Muse","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"2:39","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=tLFcHJhJKu0"},{"no":"No.109","title":"Delicious","artist":"Melo","energy":"높음","lang":"EN","duration":"2:27","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=_hQvGpZ5n3M"},{"no":"No.110","title":"제주 귤빛 바람","artist":"Melo","energy":"낮음","lang":"KR","duration":"3:02","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=w9gwpEjltVA"},{"no":"No.111","title":"빵지순례","artist":"Melo","energy":"높음","lang":"KR","duration":"2:32","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=hcZPE2nu2BA"},{"no":"No.113","title":"Tangerine Breeze of Jeju","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=UG-D9d5P8Ew"},{"no":"No.114","title":"Chuva de Primavera","artist":"Mint Viento","energy":"낮음","lang":"PT","duration":"2:52","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=2wZyDxBR93Y"},{"no":"No.116","title":"Entre as Nuvens","artist":"Mint Viento","energy":"낮음","lang":"PT","duration":"","exps":["편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=bA7xa3NosME"},{"no":"No.125","title":"I Love Hiking","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:57","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=A7_BBbsu3Ho"},{"no":"No.127","title":"I Love Cycling","artist":"Mint Viento","energy":"높음","lang":"EN","duration":"1:47","exps":["감정에 깊이 빠져들기","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=xuQf_IwiY9I"},{"no":"No.129","title":"I Love Pilates","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:50","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=AKj_ED0_jy8"},{"no":"No.130","title":"I Love Dancing","artist":"Mint Viento","energy":"높음","lang":"EN","duration":"2:47","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=vLRCyflOYJk"},{"no":"No.132","title":"I Love Basketball","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:45","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=pFF-Gdh33Vo"},{"no":"No.143","title":"Unicorn Love","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"2:50","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":true,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=mb9xq0dk7-I"},{"no":"No.154","title":"Cute","artist":"Melo","energy":"중간","lang":"EN","duration":"1:28","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=JoPA-83IkTo"},{"no":"No.155","title":"아들바보 딸바보","artist":"Melo","energy":"중간","lang":"KR","duration":"2:08","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=56uZNIEM8ic"},{"no":"No.156","title":"Strawberry Picnic and Sunlight","artist":"Melo","energy":"중간","lang":"EN","duration":"1:28","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=e3rnugwqcMI"},{"no":"No.157","title":"Algorithm of the Heart","artist":"Tajra","energy":"중간","lang":"미확인","duration":"3:17","exps":["감정에 깊이 빠져들기","새로운 자극과 영감"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=U26aKolse34"},{"no":"No.158","title":"Sweet","artist":"Melo","energy":"낮음","lang":"EN","duration":"3:20","exps":["감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=OJ5BGYmqHPU"},{"no":"No.159","title":"Hot","artist":"Melo","energy":"높음","lang":"EN","duration":"1:59","exps":["자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=0BD1igDZJ8Q"},{"no":"No.160","title":"Bitter","artist":"Melo","energy":"중간","lang":"EN","duration":"3:08","exps":["자신감 있고 당당하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=BkkyGbz0Aao"},{"no":"No.161","title":"올해도 그냥","artist":"Melo","energy":"낮음","lang":"KR","duration":"","exps":["편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=-4O_y_NKGLw"},{"no":"No.162","title":"Blue","artist":"Melo","energy":"낮음","lang":"EN","duration":"2:54","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":true,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=8YKjJ-0b3ZE"},{"no":"No.163","title":"Mirchi Masti","artist":"Tajra","energy":"높음","lang":"HI","duration":"1:44","exps":["자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=8sWn2cci4ns"},{"no":"No.164","title":"Sour","artist":"Melo","energy":"중간","lang":"EN","duration":"3:05","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=rpY4K_WsYis"},{"no":"No.165","title":"Maa's Kitchen","artist":"Tajra","energy":"중간","lang":"HI","duration":"2:41","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=kK0wj_sxlW4"},{"no":"No.166","title":"Dosa Thaan En Kaadhal Da","artist":"Tajra","energy":"중간","lang":"HI","duration":"3:05","exps":["새로운 자극과 영감","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=yWXQdTsfN3k"},{"no":"No.167","title":"Juicy","artist":"Melo","energy":"높음","lang":"EN","duration":"3:32","exps":["자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=gA74YJPy8p0"},{"no":"No.168","title":"내 이름은 멍멍이","artist":"Melo","energy":"높음","lang":"KR","duration":"2:43","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=rM8jFtyffcE"},{"no":"No.169","title":"오늘의 기록","artist":"Melo","energy":"낮음","lang":"KR","duration":"3:14","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=jNo9turq4yg"},{"no":"No.170","title":"소울푸드","artist":"Melo","energy":"낮음","lang":"KR","duration":"2:16","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=NcGAMcGRi4Q"},{"no":"No.171","title":"Jealously","artist":"Melo","energy":"높음","lang":"EN","duration":"","exps":["활기차고 신나게","자신감 있고 당당하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=Ou7ylrKB-jM"},{"no":"No.172","title":"너의 첫번째 생일","artist":"Melo","energy":"중간","lang":"KR","duration":"3:39","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=UfUbByDpqo0"},{"no":"No.173","title":"Newborn's Morning","artist":"Melo","energy":"중간","lang":"EN","duration":"3:24","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=FjKop5Df1Vs"},{"no":"No.174","title":"Coffee and Rainy Days","artist":"Melo","energy":"낮음","lang":"EN","duration":"3:28","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=2e5ya1Rg-yY"},{"no":"No.175","title":"Main Tera","artist":"Tajra","energy":"중간","lang":"HI","duration":"2:53","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=VgYvm7Wth4U"},{"no":"No.176","title":"먹방 찍니?","artist":"Melo","energy":"높음","lang":"KR","duration":"2:52","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=spkm-I0xU0g"},{"no":"No.177","title":"오운완","artist":"Melo","energy":"높음","lang":"KR","duration":"2:34","exps":["자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":true,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=x_4wuhCjhKU"},{"no":"No.178","title":"Hindustan","artist":"Tajra","energy":"높음","lang":"HI","duration":"2:53","exps":["새로운 자극과 영감","자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=wn2qEf6bCLk"},{"no":"No.179","title":"Team Chai vs Team Coffee","artist":"Tajra","energy":"높음","lang":"HI","duration":"","exps":["활기차고 신나게","자신감 있고 당당하게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=lOM97A1rkgU"},{"no":"No.180","title":"Beneath Seoul Skies","artist":"Melo","energy":"중간","lang":"EN","duration":"3:00","exps":["자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=RB1PoebdZAU"},{"no":"No.181","title":"김치찌개 vs 된장찌개","artist":"Melo","energy":"높음","lang":"KR","duration":"","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=G4iyQwEuys0"},{"no":"No.187","title":"Sol e Som","artist":"Mint Viento","energy":"중간","lang":"PT","duration":"2:24","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=pRsOOQXmFoo"},{"no":"No.192","title":"Half a World Away","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:20","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=e5GAWKUbujM"},{"no":"No.199","title":"Mar de Sorrisos","artist":"Mint Viento","energy":"낮음","lang":"PT","duration":"3:01","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=MUPXxgmiSKI"},{"no":"No.201","title":"요리는 즐거워","artist":"Melo","energy":"높음","lang":"KR","duration":"2:44","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=OPoQtDWUfAk"},{"no":"No.203","title":"Flower Market Morning","artist":"Melo","energy":"중간","lang":"EN","duration":"2:48","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=tT2jPzFXafk"},{"no":"No.204","title":"6월의 윤슬","artist":"Melo","energy":"낮음","lang":"KR","duration":"3:15","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=N47ba1mUH7w"},{"no":"No.205","title":"Lassi vs Chai","artist":"Tajra","energy":"높음","lang":"HI","duration":"2:15","exps":["새로운 자극과 영감","자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=Gq7LgknBPCk"},{"no":"No.206","title":"1일1카페","artist":"Melo","energy":"낮음","lang":"KR","duration":"3:56","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":true,"kr":true},"yt":"https://www.youtube.com/watch?v=2p_Kin-WNFA"},{"no":"No.207","title":"6월의 태양","artist":"Melo","energy":"높음","lang":"KR","duration":"3:09","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=m2kaBJUbNpk"},{"no":"No.208","title":"장마가 끝나면","artist":"Melo","energy":"높음","lang":"KR","duration":"2:35","exps":["감정에 깊이 빠져들기","편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":true,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=5BHDP9YzmGI"},{"no":"No.209","title":"내 방의 작은 초록","artist":"Melo","energy":"중간","lang":"KR","duration":"1:56","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=dsSGnKVc4Pg"},{"no":"No.210","title":"오늘도 화이팅","artist":"Melo","energy":"높음","lang":"KR","duration":"2:57","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=wv3bDeaQD5I"},{"no":"No.211","title":"이사 D-day","artist":"Melo","energy":"높음","lang":"KR","duration":"2:43","exps":["새로운 자극과 영감","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=1hMNeNURrJA"},{"no":"No.212","title":"냉털 클로징","artist":"Melo","energy":"높음","lang":"KR","duration":"2:08","exps":["새로운 자극과 영감","자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":true,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=ceg-kpEywO8"},{"no":"No.213","title":"이 밤을 지나면","artist":"Melo","energy":"중간","lang":"KR","duration":"","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=5IYUV4xeBCQ"},{"no":"No.214","title":"공항가기 전날 밤","artist":"Melo","energy":"낮음","lang":"EN","duration":"2:53","exps":["편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":true,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=QJO1byz8ino"},{"no":"No.216","title":"Dulce de Leche","artist":"Tajra","energy":"중간","lang":"ES","duration":"2:20","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=BVQxBfBWxEk"},{"no":"No.217","title":"Raka Taka","artist":"Tajra","energy":"높음","lang":"혼합","duration":"3:05","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":true,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=2aYON0gmrVY"},{"no":"No.218","title":"Adrenaline Rush","artist":"Tajra","energy":"중간","lang":"미확인","duration":"2:53","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=PwPPO243gZo"},{"no":"No.219","title":"7월의 볕뉘","artist":"Melo","energy":"중간","lang":"KR","duration":"3:29","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=ITLLIWouJTY"},{"no":"No.220","title":"월요병","artist":"Melo","energy":"높음","lang":"KR","duration":"2:10","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":true,"groovy":false,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=4fsPT-imgaw"},{"no":"No.222","title":"Spice It Right","artist":"Melo","energy":"높음","lang":"EN","duration":"2:59","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=UbpfSGu8dwk"},{"no":"No.223","title":"여름방학 그림일기","artist":"Melo","energy":"낮음","lang":"KR","duration":"3:23","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":true,"groovy":false,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=tplqSB7tDLM"},{"no":"No.224","title":"내 여자친구","artist":"Melo","energy":"중간","lang":"KR","duration":"","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=IDVp9ilSPQo"},{"no":"No.225","title":"다이어트 파티","artist":"Melo","energy":"높음","lang":"KR","duration":"","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=70YbHHvFWOk"},{"no":"No.226","title":"Hamburger vs Hotdog","artist":"Tajra","energy":"중간","lang":"미확인","duration":"2:45","exps":["감정에 깊이 빠져들기","새로운 자극과 영감"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":true,"groovy":true,"story":false,"bold":false,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=3ZtyAyfU6Ko"},{"no":"No.227","title":"Selfie","artist":"Melo","energy":"높음","lang":"EN","duration":"2:54","exps":["자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=35MYSqcg1ZQ"},{"no":"No.229","title":"여름, 우동 그리고 소바","artist":"Melo","energy":"높음","lang":"KR","duration":"","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=K0YSC_u-1xw"},{"no":"No.230","title":"우산 아래, 마지막","artist":"Melo","energy":"낮음","lang":"KR","duration":"3:24","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":true,"groovy":false,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=NujtU5Qklts"},{"no":"No.231","title":"언제나 망고빙수","artist":"Melo","energy":"높음","lang":"KR","duration":"","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=a955Hr4b6UM"},{"no":"No.232","title":"여름여름","artist":"Melo","energy":"높음","lang":"KR","duration":"2:39","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=ArFM_1JphRw"},{"no":"No.233","title":"이코 이코 싸이코","artist":"Melo","energy":"높음","lang":"KR","duration":"2:32","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":true,"bold":false,"exp":true,"kr":true},"yt":"https://www.youtube.com/watch?v=zDLkT36xks8"},{"no":"No.235","title":"Market after Dark","artist":"Tajra","energy":"높음","lang":"EN","duration":"2:40","exps":["새로운 자극과 영감","자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":true,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=CwBKnLisU_Q"},{"no":"No.236","title":"Sounds Like Chiang Mai","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"","exps":["편안하고 차분하게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=15072KkB3fU"},{"no":"No.239","title":"편의점 Flex","artist":"Melo","energy":"높음","lang":"KR","duration":"2:38","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=o2RMC-sCso8"},{"no":"No.240","title":"Beach or Mountain","artist":"Melo","energy":"중간","lang":"EN","duration":"","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=97X89AdMwqo"},{"no":"No.241","title":"비빔면 vs 쫄면","artist":"Melo","energy":"높음","lang":"KR","duration":"1:13","exps":["새로운 자극과 영감","자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":true,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=0pA4ahzR1lQ"},{"no":"No.242","title":"Chicken Day Delight","artist":"Melo","energy":"중간","lang":"EN","duration":"1:58","exps":["자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=at6OJL4NgTA"},{"no":"No.243","title":"Runway Hearts","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:16","exps":["감정에 깊이 빠져들기","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=fmyNnEWrQpU"},{"no":"No.244","title":"Poison in Silk","artist":"Tajra","energy":"높음","lang":"미확인","duration":"2:55","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=JK7ZDUa4hKw"},{"no":"No.245","title":"도파민 중독","artist":"Melo","energy":"낮음","lang":"KR","duration":"2:48","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":true,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=BOcpulcJuBM"},{"no":"No.246","title":"남타커","artist":"Melo","energy":"낮음","lang":"KR","duration":"2:40","exps":["편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=yntrAL3Vf_o"},{"no":"No.247","title":"홈베이킹","artist":"Melo","energy":"낮음","lang":"KR","duration":"2:50","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=AgBuuo-5FZE"},{"no":"No.248","title":"원데이클래스","artist":"Melo","energy":"중간","lang":"KR","duration":"2:15","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=_RTVl43iIXU"},{"no":"No.249","title":"오픈런","artist":"Melo","energy":"중간","lang":"KR","duration":"3:05","exps":["감정에 깊이 빠져들기","편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=4BiEHUJGix4"},{"no":"No.250","title":"7월의 오로라","artist":"Mint Viento","energy":"중간","lang":"KR","duration":"3:54","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=avMgXXoG8sM"},{"no":"No.251","title":"Sereia do Sol","artist":"Mint Viento","energy":"중간","lang":"혼합","duration":"2:55","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=v4XUvNJ9lXg"},{"no":"No.252","title":"Alma Salgada","artist":"Mint Viento","energy":"중간","lang":"혼합","duration":"2:17","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=QaznG5fLuQU"},{"no":"No.253","title":"Brisa Marinha","artist":"Mint Viento","energy":"중간","lang":"혼합","duration":"","exps":["편안하고 차분하게","활기차고 신나게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=Mp0LAMBA1ug"},{"no":"No.255","title":"Dive Into You","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:53","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=h_tUPBZUD34"},{"no":"No.256","title":"Cuba Libre Nights","artist":"Mint Viento","energy":"중간","lang":"ES","duration":"3:13","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=E3Rpzh3pnck"},{"no":"No.257","title":"Museum Days","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"2:46","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=5hOmFU3DcP0"},{"no":"No.258","title":"Isles in My Heart","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"4:00","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=t0QEuyj8vcM"},{"no":"No.259","title":"10월의 잎새","artist":"Mint Viento","energy":"낮음","lang":"KR","duration":"4:04","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=9rv1ME96Pbk"},{"no":"No.261","title":"Monsoon Moves","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"","exps":["새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=5hw9HNhkMIc"},{"no":"No.262","title":"Close but Gone","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"5:09","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":true,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=Lty8bbg_AfU"},{"no":"No.263","title":"핫초코","artist":"Melo","energy":"중간","lang":"KR","duration":"3:27","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=ZQyNaZD0si8"},{"no":"No.264","title":"Waves and Wheels","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:32","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=BchjTzV0m0c"},{"no":"No.265","title":"Provence Glow","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:15","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=MLZNS80JqtM"},{"no":"No.266","title":"Sicilian Days","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:39","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=5xwaFOlWe8A"},{"no":"No.267","title":"9월의 바람결","artist":"Mint Viento","energy":"중간","lang":"KR","duration":"2:53","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=RwGAYKBCF5I"},{"no":"No.268","title":"Blue Hour Ghost","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:28","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":true,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=GPqqYUAQma0"},{"no":"No.269","title":"Aftertone","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:32","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=Zm4q33wspmE"},{"no":"No.270","title":"Crystal City","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:30","exps":["감정에 깊이 빠져들기","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=2CWQ1ao-sEw"},{"no":"No.271","title":"언제든","artist":"Melo","energy":"중간","lang":"KR","duration":"3:49","exps":["감정에 깊이 빠져들기","자신감 있고 당당하게","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":true,"groovy":true,"story":true,"bold":true,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=t7G8vTmaWLk"},{"no":"No.272","title":"Agosto Susurra","artist":"Mint Viento","energy":"낮음","lang":"ES","duration":"3:01","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=Q5NgiaFYo5w"},{"no":"No.273","title":"원뿔원(1+1)","artist":"Melo, Mint Viento","energy":"중간","lang":"KR","duration":"","exps":["활기차고 신나게","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=zdktC5vNmjk"},{"no":"No.274","title":"Clouded Sky","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:44","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=UkZcrNuu7Do"},{"no":"No.275","title":"별빛 속의 꿈","artist":"Mint Viento","energy":"낮음","lang":"KR","duration":"","exps":["편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=uRDL3PYFg5w"},{"no":"No.276","title":"Orange Days","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"","exps":["활기차고 신나게","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=oHENpK3rRNs"},{"no":"No.277","title":"Me With You","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"2:46","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=m1_E9cHuv3o"},{"no":"No.278","title":"8월의 노을빛","artist":"Mint Viento","energy":"중간","lang":"KR","duration":"2:26","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=YMiUq2ZDKOo"},{"no":"No.279","title":"말차러버","artist":"Mint Viento","energy":"낮음","lang":"KR","duration":"2:24","exps":["감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=0Vl606-JeWo"},{"no":"No.280","title":"빗방울 일기","artist":"Mint Viento","energy":"낮음","lang":"KR","duration":"3:06","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":true,"groovy":false,"story":false,"bold":false,"exp":true,"kr":true},"yt":"https://www.youtube.com/watch?v=xw9PiNfaiRs"},{"no":"No.281","title":"Dulce","artist":"Mint Viento","energy":"낮음","lang":"혼합","duration":"2:22","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":true,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=1wrTbU3mANM"},{"no":"No.282","title":"Suave","artist":"Mint Viento","energy":"중간","lang":"ES","duration":"2:38","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=XTny-9-vUCg"},{"no":"No.283","title":"Fuerte","artist":"Mint Viento","energy":"중간","lang":"혼합","duration":"3:02","exps":["자신감 있고 당당하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=ilDKvFJZG50"},{"no":"No.284","title":"Peligroso","artist":"Mint Viento","energy":"중간","lang":"혼합","duration":"2:23","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=PRjcGMI__lo"},{"no":"No.285","title":"Libre","artist":"Mint Viento","energy":"높음","lang":"혼합","duration":"2:58","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","자신감 있고 당당하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":true,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=ZSyQn-ihjvk"},{"no":"No.286","title":"Brillante","artist":"Mint Viento","energy":"중간","lang":"혼합","duration":"3:09","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=qknHx1CNw-8"},{"no":"No.287","title":"Lento","artist":"Mint Viento","energy":"낮음","lang":"혼합","duration":"3:18","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=ZWmtC8Tg-CM"},{"no":"No.288","title":"Inner Harmony","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:29","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=9T2m77hQm0E"},{"no":"No.289","title":"Radiant Harmony","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:42","exps":["편안하고 차분하게"],"flags":{"quiet":true,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=eQJRmgXj6PY"},{"no":"No.290","title":"As it is","artist":"Mint Viento","energy":"낮음","lang":"Instrumental","duration":"2:55","exps":["감정에 깊이 빠져들기","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=28vziCSqXcw"},{"no":"No.293","title":"Morning Light","artist":"Mint Viento","energy":"높음","lang":"EN","duration":"2:33","exps":["감정에 깊이 빠져들기","편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=hdafKbGM_M4"},{"no":"No.003","title":"Whispers of Khajuraho","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:37","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=xdUJCeVjZ1s"},{"no":"No.011","title":"On the Commute","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:44","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=pckXHscd9h4"},{"no":"No.015","title":"Sol y Arena","artist":"Mint Viento","energy":"중간","lang":"ES","duration":"3:05","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=_o1-1MhDMK8"},{"no":"No.020","title":"Havana Nights","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:58","exps":["활기차고 신나게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=92MkMXfVPT8"},{"no":"No.021","title":"Whispering Dreams","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:58","exps":["편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=riPDcpARuoc"},{"no":"No.022","title":"Always there","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:12","exps":["활기차고 신나게","자신감 있고 당당하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=-07xRKBy_Fg"},{"no":"No.023","title":"멀리서 찾아온 꿈","artist":"Mint Viento","energy":"중간","lang":"KR","duration":"2:50","exps":["활기차고 신나게","편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":true},"yt":"https://www.youtube.com/watch?v=OK1XIL99Xvk"},{"no":"No.029","title":"Take me away","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"4:00","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=-pc_dlGDt6Q"},{"no":"No.030","title":"Taste of India","artist":"Mint Viento","energy":"높음","lang":"EN","duration":"2:29","exps":["활기차고 신나게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=1nIkv8m9uyw"},{"no":"No.040","title":"Lakshmi","artist":"Mint Viento","energy":"낮음","lang":"Instrumental","duration":"2:45","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=0vYDCbdTAEc"},{"no":"No.062","title":"Silent Glow","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:30","exps":["편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=BvYZ1ttkK1E"},{"no":"No.068","title":"Into the Light","artist":"Mint Viento","energy":"낮음","lang":"Instrumental","duration":"1:38","exps":["활기차고 신나게","편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=X47hdfHxPaw"},{"no":"No.070","title":"Onde Está Meu Amor","artist":"Mint Viento","energy":"중간","lang":"PT","duration":"","exps":["편안하고 차분하게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":true,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=S9FtGXmIdxw"},{"no":"No.071","title":"Alive in the Sunrise","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"","exps":["편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=CYVTiTqGQ0I"},{"no":"No.072","title":"Step into the Light","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"","exps":["편안하고 차분하게","활기차고 신나게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=kUx63XjcHPk"},{"no":"No.075","title":"Twin Names, Bound Souls","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:09","exps":["활기차고 신나게","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=7-zmTMWTMac"},{"no":"No.105","title":"Sin Fronteras","artist":"Mint Viento","energy":"높음","lang":"ES","duration":"3:00","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감","자신감 있고 당당하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=bjug7Prarus"},{"no":"No.107","title":"April Field","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"1:49","exps":["편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=GfNELc3ks9Q"},{"no":"No.112","title":"Brisa do Sul","artist":"Mint Viento","energy":"낮음","lang":"PT","duration":"2:56","exps":["편안하고 차분하게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=BNA9M8I-dZk"},{"no":"No.115","title":"Canção da Chuva","artist":"Mint Viento","energy":"낮음","lang":"PT","duration":"3:47","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감"],"flags":{"quiet":true,"warm":true,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=RHKL7ypgrVI"},{"no":"No.117","title":"This City Called Seoul","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"2:37","exps":["활기차고 신나게","편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=fXr-qkMTYeE"},{"no":"No.118","title":"Just Like That","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"","exps":["편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=42G4JD4D3Vc"},{"no":"No.119","title":"Sway with the Sea","artist":"Mint Viento","energy":"높음","lang":"EN","duration":"3:32","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=s_BBvUMz0Bo"},{"no":"No.120","title":"Soft Light Calling","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:10","exps":["활기차고 신나게","편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=KdZSOiIrVLo"},{"no":"No.121","title":"Arabian Nights (Night Version)","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"","exps":["감정에 깊이 빠져들기","새로운 자극과 영감","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=Y4S7ht9-h00"},{"no":"No.122","title":"I Love Yoga","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"2:45","exps":["활기차고 신나게","편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=VKheYaIvBps"},{"no":"No.123","title":"I Love Running","artist":"Mint Viento","energy":"높음","lang":"EN","duration":"2:27","exps":["활기차고 신나게","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=l-8wmSGi52A"},{"no":"No.124","title":"I Love Swimming","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"1:30","exps":["활기차고 신나게","편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=uwpVGYnn9us"},{"no":"No.126","title":"I Love Golf","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"1:10","exps":["활기차고 신나게","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=esXy3_odom4"},{"no":"No.128","title":"I Love Tennis","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:30","exps":["활기차고 신나게","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=se_t-CnqyE4"},{"no":"No.131","title":"I Love Football","artist":"Mint Viento","energy":"높음","lang":"EN","duration":"2:22","exps":["활기차고 신나게","자신감 있고 당당하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=UBj-hAPGIuU"},{"no":"No.133","title":"Cinco de Mayo","artist":"Mint Viento","energy":"높음","lang":"ES","duration":"2:33","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=ArZaqQwYupw"},{"no":"No.134","title":"I Love Lifting","artist":"Mint Viento","energy":"높음","lang":"EN","duration":"3:08","exps":["활기차고 신나게","편안하고 차분하게","자신감 있고 당당하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=gkWr97TPlgo"},{"no":"No.135","title":"I Love Climbing","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"4:00","exps":["활기차고 신나게","편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=QkugPlwt2sU"},{"no":"No.136","title":"Beyond the Comfort Zone","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:20","exps":["편안하고 차분하게","감정에 깊이 빠져들기","자신감 있고 당당하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":true,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=d5KLLxo3eUY"},{"no":"No.138","title":"Mayo Contigo","artist":"Mint Viento","energy":"낮음","lang":"ES","duration":"2:34","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=pLNOQuLTSMo"},{"no":"No.139","title":"Vento de Maio","artist":"Mint Viento","energy":"낮음","lang":"PT","duration":"2:42","exps":["편안하고 차분하게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":true,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=ozwdaXZPH2c"},{"no":"No.140","title":"Campanas de Mayo","artist":"Mint Viento","energy":"낮음","lang":"ES","duration":"2:22","exps":["편안하고 차분하게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=QLhZGa6XVVQ"},{"no":"No.141","title":"Milky Way","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:33","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=HNlK5QWTcU0"},{"no":"No.142","title":"Fruit Salad","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:20","exps":["활기차고 신나게","편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=dmbJHCtPR9M"},{"no":"No.144","title":"Love Yourself","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"","exps":["편안하고 차분하게","자신감 있고 당당하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=OC7y7D_7sd0"},{"no":"No.145","title":"Becoming","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"2:34","exps":["활기차고 신나게","편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=GN7Pzykmjks"},{"no":"No.146","title":"Lift Me Higher","artist":"Mint Viento","energy":"높음","lang":"EN","duration":"3:08","exps":["활기차고 신나게","감정에 깊이 빠져들기","자신감 있고 당당하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=9SWdYHLLAUE"},{"no":"No.147","title":"Echoes of Tomorrow","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:49","exps":["활기차고 신나게","편안하고 차분하게","자신감 있고 당당하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=r4a7xZW7Ct4"},{"no":"No.148","title":"Love Hit Me Like a Storm","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:49","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=iP32c2_mkEg"},{"no":"No.149","title":"Vol du Nuit","artist":"Mint Viento","energy":"낮음","lang":"혼합","duration":"","exps":["감정에 깊이 빠져들기","편안하고 차분하게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=lb4NvcRpHls"},{"no":"No.150","title":"Comet Crush","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:18","exps":["활기차고 신나게","편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=Lql9LedECG4"},{"no":"No.151","title":"Aurora","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:24","exps":["활기차고 신나게","편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=NFDV0wanD4M"},{"no":"No.152","title":"Person Color","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"","exps":["편안하고 차분하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=cQSsl6cn5V4"},{"no":"No.153","title":"Sol de Maio","artist":"Mint Viento","energy":"낮음","lang":"PT","duration":"2:53","exps":["편안하고 차분하게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=iBmoEa18aJM"},{"no":"No.182","title":"Magical","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:10","exps":["활기차고 신나게","편안하고 차분하게","감정에 깊이 빠져들기","자신감 있고 당당하게"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=mvAHYjtBMwg"},{"no":"No.183","title":"June Sun","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:43","exps":["활기차고 신나게","편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=8YAF6b6F1zo"},{"no":"No.184","title":"Under the Strawberry Moon","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:25","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=knW8P8hUTTU"},{"no":"No.185","title":"Ice-Cream Dreams","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"2:30","exps":["활기차고 신나게","편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=-urnhqrV3KE"},{"no":"No.186","title":"Las Olas de Junio","artist":"Mint Viento","energy":"낮음","lang":"ES","duration":"2:15","exps":["편안하고 차분하게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=RpaE34TjtlM"},{"no":"No.188","title":"Junho no Ar","artist":"Mint Viento","energy":"중간","lang":"PT","duration":"2:30","exps":["편안하고 차분하게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=f_TjS08le1M"},{"no":"No.189","title":"Within and Beyond","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"2:57","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=yFicSSV8HmU"},{"no":"No.190","title":"Jupiter Lullaby","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:29","exps":["편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=dixTn78ITSE"},{"no":"No.191","title":"Toi et Moi","artist":"Mint Viento","energy":"높음","lang":"FR","duration":"2:59","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=t3SUlkKQ-xU"},{"no":"No.193","title":"Anicca","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:49","exps":["편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=QCDo3f6-eHA"},{"no":"No.194","title":"Here and Gone","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"2:12","exps":["편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=yWspMG_jjSg"},{"no":"No.195","title":"Gravity Between Us","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:13","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=8e3kc5MkDhU"},{"no":"No.196","title":"Oasis","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"","exps":["편안하고 차분하게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=2AwcF8D2aNk"},{"no":"No.197","title":"Mango Love","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"2:46","exps":["활기차고 신나게","편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=PQZRYi2b8V0"},{"no":"No.198","title":"Sensation","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:23","exps":["활기차고 신나게","편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=ujMmaqR97xI"},{"no":"No.200","title":"Calor que Não Vai Embora","artist":"Mint Viento","energy":"낮음","lang":"PT","duration":"3:20","exps":["편안하고 차분하게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":true,"sad":true,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=j_KquyJ0Huo"},{"no":"No.215","title":"Entre Gotas e Silêncio","artist":"Mint Viento","energy":"낮음","lang":"PT","duration":"3:18","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=SJDWmdvCAuI"},{"no":"No.234","title":"Backpacker's Soul","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:30","exps":["활기차고 신나게","편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=18gpZFNWLVo"},{"no":"No.237","title":"Tropical Fruit Love","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"3:00","exps":["활기차고 신나게","편안하고 차분하게","새로운 자극과 영감","감정에 깊이 빠져들기"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":true,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=2UsQrhg9ynE"},{"no":"No.238","title":"Limited Edition","artist":"Mint Viento","energy":"중간","lang":"EN","duration":"","exps":["활기차고 신나게","자신감 있고 당당하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=tCblkT_oYBA"},{"no":"No.254","title":"Under the Water","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:07","exps":["편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=Vk4N4jWqfFg"},{"no":"No.260","title":"Lost Without You","artist":"Mint Viento","energy":"낮음","lang":"EN","duration":"3:34","exps":["편안하고 차분하게","새로운 자극과 영감","감정에 깊이 빠져들기","자신감 있고 당당하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":true,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=2bIK-7CN3Bk"},{"no":"No.037","title":"Pehli nazar mein","artist":"Tajra","energy":"높음","lang":"HI","duration":"3:19","exps":["활기차고 신나게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=BF4cYgnLzB4"},{"no":"No.042","title":"Jadoo Bhari Raat","artist":"Tajra","energy":"높음","lang":"HI","duration":"2:20","exps":["활기차고 신나게","자신감 있고 당당하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=shmUmAB0TSo"},{"no":"No.044","title":"Savasana","artist":"Soluna","energy":"낮음","lang":"Instrumental","duration":"3:52","exps":["편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":false,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=PUL92IdAuR8"},{"no":"No.099","title":"Saffron Blaze","artist":"Tajra","energy":"높음","lang":"PA","duration":"","exps":["활기차고 신나게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":true,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=bTLDy5ELITs"},{"no":"No.108","title":"Registan","artist":"Tajra","energy":"중간","lang":"미확인","duration":"2:24","exps":["편안하고 차분하게","감정에 깊이 빠져들기"],"flags":{"quiet":true,"warm":false,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":true,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=lCDdy4t247s"},{"no":"No.137","title":"ちいさなまいにち","artist":"Mint Viento","energy":"낮음","lang":"JA","duration":"3:14","exps":["편안하고 차분하게"],"flags":{"quiet":true,"warm":true,"vocalSoft":true,"exotic":false,"dreamy":true,"sad":false,"groovy":false,"story":true,"bold":false,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=js5NfLZvtWo"},{"no":"No.202","title":"Bhaang Bang","artist":"Tajra","energy":"높음","lang":"HI","duration":"2:56","exps":["활기차고 신나게","새로운 자극과 영감","자신감 있고 당당하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=zbooEfxmMxA"},{"no":"No.221","title":"Lift Me Up, Tiramisu","artist":"Tajra","energy":"높음","lang":"미확인","duration":"2:22","exps":["활기차고 신나게","새로운 자극과 영감"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":false,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":false,"exp":true,"kr":false},"yt":"https://www.youtube.com/watch?v=7Xp86UBxUfU"},{"no":"No.228","title":"Ritmo Santo","artist":"Tajra","energy":"높음","lang":"혼합","duration":"2:28","exps":["활기차고 신나게","자신감 있고 당당하게"],"flags":{"quiet":false,"warm":false,"vocalSoft":false,"exotic":true,"dreamy":false,"sad":false,"groovy":true,"story":false,"bold":true,"exp":false,"kr":false},"yt":"https://www.youtube.com/watch?v=bUxXrfzQ0co"}];
+
+  var DIR = {
+    energetic: { label: '활기차고 신나게' },
+    calm: { label: '편안하고 차분하게' },
+    deep: { label: '감정에 깊이 빠져들기' },
+    fresh: { label: '새로운 자극과 영감' },
+    confident: { label: '자신감 있고 당당하게' }
+  };
+
+  var TEX = {
+    quiet: { label: '잔잔한' },
+    warm: { label: '따뜻한' },
+    exotic: { label: '이국적' },
+    dreamy: { label: '몽환적' },
+    groovy: { label: '그루브' },
+    story: { label: '스토리' },
+    exp: { label: '실험적' }
+  };
+
+  var MOODS = {
+    bright: {
+      label: '밝고 가벼운',
+      wash: ['#FBE2C1', '#CEF0DF', '#E7F4F1']
+    },
+    low: {
+      label: '조금 가라앉은',
+      wash: ['#CBDEEF', '#D7EEE7', '#E9EEF5']
+    },
+    tired: {
+      label: '지치고 피곤한',
+      wash: ['#E2EAD8', '#F3EEDF', '#DDEEE4']
+    },
+    bored: {
+      label: '심심하고 답답한',
+      wash: ['#F9D5CB', '#FBE8D8', '#DCF1E8']
+    },
+    thinking: {
+      label: '생각이 많은',
+      wash: ['#DAD5EC', '#DFEBEF', '#E5E2F1']
+    },
+    easy: {
+      label: '그냥 무난하게',
+      wash: ['#DDF0E5', '#F5EFE0', '#E5F1EC']
+    }
+  };
+  var DEFAULT_WASH = ['#D6EFE4', '#DCEEF6', '#F7EBD6'];
+
+  /* 기분별 태도: 에너지·결(flags)·방향에 얹는 가중치 */
+  var BIAS = {
+    bright: {
+      energy: { '낮음': -2.4, '중간': 1.0, '높음': 1.6 },
+      flags: { groovy: 2.4, warm: 1.2, sad: -4.5, quiet: -2.0, dreamy: -0.8, bold: 0.8, exp: 0.4 },
+      dirs: { energetic: 2.6, fresh: 1.2, confident: 1.0, calm: 0, deep: -0.6 }
+    },
+    low: {
+      energy: { '낮음': 1.6, '중간': 0.8, '높음': -2.6 },
+      flags: { sad: 3.2, warm: 2.0, quiet: 1.2, dreamy: 1.0, vocalSoft: 1.0, groovy: -1.6, bold: -2.2 },
+      dirs: { deep: 3.0, calm: 1.4, energetic: -0.6, confident: -0.6, fresh: 0.2 }
+    },
+    tired: {
+      energy: { '낮음': 2.8, '중간': 0.2, '높음': -4.2 },
+      flags: { quiet: 2.4, warm: 2.0, dreamy: 1.6, vocalSoft: 1.2, groovy: -2.0, bold: -2.6, exp: -1.6, sad: -0.4 },
+      dirs: { calm: 3.0, deep: 0.6, energetic: -0.6, confident: -0.6, fresh: -0.4 }
+    },
+    bored: {
+      energy: { '낮음': -2.4, '중간': 0.8, '높음': 1.8 },
+      flags: { exotic: 2.2, exp: 2.2, groovy: 2.0, bold: 1.6, story: 0.4, quiet: -2.2, sad: -2.0 },
+      dirs: { fresh: 3.0, energetic: 2.0, confident: 1.4, calm: -0.4, deep: 0.2 }
+    },
+    thinking: {
+      energy: { '낮음': 0.8, '중간': 0.9, '높음': -2.0 },
+      flags: { story: 3.0, dreamy: 2.0, quiet: 1.4, warm: 1.0, exp: 1.0, exotic: 0.6, groovy: -1.0, bold: -1.6 },
+      dirs: { deep: 2.6, fresh: 1.4, calm: 1.0, confident: -0.2, energetic: -0.4 }
+    },
+    easy: {
+      energy: { '낮음': 0.2, '중간': 1.4, '높음': 0.2 },
+      flags: { warm: 0.6, sad: -1.4, exp: -1.0, bold: -0.4 },
+      dirs: { energetic: 0.4, calm: 0.6, deep: 0.4, fresh: 0.4, confident: 0.4 }
+    }
+  };
+
+  var state = {
+    view: 'intro',
+    mood: null,
+    direction: null,
+    texture: undefined, /* undefined: 아직 안 고름, null: 자유 믹스, 글자: 결 키 */
+    tracks: [],
+    trackCount: 5,
+    seen: {}
+  };
+
+  function byId(id) { return document.getElementById(id); }
+
+  var el = {
+    views: {
+      intro: byId('view-intro'),
+      step1: byId('view-step1'),
+      step2: byId('view-step2'),
+      step3: byId('view-step3'),
+      result: byId('view-result')
+    },
+    stepbar: byId('stepbar'),
+    backBtn: byId('backBtn'),
+    progress: byId('progress'),
+    startBtn: byId('startBtn'),
+    moodBtns: Array.prototype.slice.call(document.querySelectorAll('.mood-card')),
+    dirBtns: Array.prototype.slice.call(document.querySelectorAll('.dir-card')),
+    texBtns: Array.prototype.slice.call(document.querySelectorAll('.tex-chip')),
+    skipBtn: byId('tex-skip'),
+    mixtape: byId('mixtape'),
+    sleeve: byId('mixtapeSleeve'),
+    coverSide: byId('coverSide'),
+    coverMood: byId('coverMood'),
+    coverDirection: byId('coverDirection'),
+    coverTexture: byId('coverTexture'),
+    coverRuntime: byId('coverRuntime'),
+    resultHead: byId('resultHead'),
+    resultTitle: byId('resultTitle'),
+    resultCount: byId('resultCount'),
+    countBtns: Array.prototype.slice.call(document.querySelectorAll('.count-btn')),
+    resultSummary: byId('resultSummary'),
+    trackList: byId('trackList'),
+    rerollBtn: byId('rerollBtn'),
+    copyToggle: byId('copyToggle'),
+    restartBtn: byId('restartBtn'),
+    copyBox: byId('copyBox'),
+    copyText: byId('copyText'),
+    live: byId('liveStatus')
+  };
+
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var sayTimer = 0;
+
+  function say(text, interrupt) {
+    if (interrupt) el.live.textContent = '';
+    window.clearTimeout(sayTimer);
+    sayTimer = window.setTimeout(function () { el.live.textContent = text; }, 40);
+  }
+
+  function setAmbient() {
+    var wash = state.mood ? MOODS[state.mood].wash : DEFAULT_WASH;
+    var rootStyle = document.documentElement.style;
+    rootStyle.setProperty('--wash-a', wash[0]);
+    rootStyle.setProperty('--wash-b', wash[1]);
+    rootStyle.setProperty('--wash-c', wash[2]);
+  }
+
+  function updateProgress(step) {
+    var bars = el.progress.querySelectorAll('span');
+    for (var i = 0; i < bars.length; i++) {
+      bars[i].classList.toggle('done', i < step - 1);
+      bars[i].classList.toggle('now', i === step - 1);
+    }
+    var names = { 1: '기분 고르기', 2: '방향 고르기', 3: '결 고르기', 4: '플레이리스트' };
+    el.progress.setAttribute('aria-valuenow', String(step));
+    el.progress.setAttribute('aria-valuetext', step + ' / 4 · ' + names[step]);
+  }
+
+  function updateSelections() {
+    var i;
+    for (i = 0; i < el.moodBtns.length; i++) el.moodBtns[i].setAttribute('aria-pressed', String(el.moodBtns[i].dataset.mood === state.mood));
+    for (i = 0; i < el.dirBtns.length; i++) el.dirBtns[i].setAttribute('aria-pressed', String(el.dirBtns[i].dataset.dir === state.direction));
+    for (i = 0; i < el.texBtns.length; i++) el.texBtns[i].setAttribute('aria-pressed', String(el.texBtns[i].dataset.tex === state.texture));
+    el.skipBtn.setAttribute('aria-pressed', String(state.texture === null));
+  }
+
+  var MOOD_BRANCHES = {
+    bright: ['energetic', 'fresh', 'confident'],
+    low: ['calm', 'deep', 'fresh'],
+    tired: ['calm', 'deep'],
+    bored: ['fresh', 'energetic', 'confident'],
+    thinking: ['calm', 'deep', 'fresh'],
+    easy: ['energetic', 'calm', 'deep', 'fresh', 'confident']
+  };
+
+  function filterStep2ForMood() {
+    var allowed = (state.mood && MOOD_BRANCHES[state.mood]) || MOOD_BRANCHES.easy;
+    for (var i = 0; i < el.dirBtns.length; i++) {
+      var k = el.dirBtns[i].dataset.dir;
+      el.dirBtns[i].hidden = allowed.indexOf(k) === -1;
+    }
+    if (state.direction && allowed.indexOf(state.direction) === -1) {
+      state.direction = null;
+    }
+  }
+
+  function showView(name, opts) {
+    opts = opts || {};
+    if (name === 'step2') filterStep2ForMood();
+    Object.keys(el.views).forEach(function (k) { el.views[k].hidden = (k !== name); });
+    state.view = name;
+    var step = ({ step1: 1, step2: 2, step3: 3, result: 4 })[name] || 0;
+    el.stepbar.hidden = !step;
+    if (step) updateProgress(step);
+    setAmbient();
+    updateSelections();
+
+    var v = el.views[name];
+    v.classList.remove('is-entering');
+    void v.offsetWidth;
+    if (!opts.noAnim) v.classList.add('is-entering');
+
+    if (!opts.keepScroll) window.scrollTo(0, 0);
+    if (!opts.noFocus) {
+      var heading = v.querySelector('h1, h2');
+      if (heading) {
+        try { heading.focus({ preventScroll: true }); } catch (e) { heading.focus(); }
+      }
+    }
+  }
+
+  function closeCopyBox() {
+    el.copyBox.hidden = true;
+    el.copyToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  function resetAll() {
+    state.mood = null;
+    state.direction = null;
+    state.texture = undefined;
+    state.tracks = [];
+    state.seen = {};
+    closeCopyBox();
+  }
+
+  /* ── Matching ─────────────────────────────────────────── */
+
+  function flagCount(t) {
+    var n = 0;
+    for (var k in t.flags) { if (t.flags[k]) n++; }
+    return n;
+  }
+
+  function scoreOf(t, moodKey, dirKey, texKey) {
+    var bias = BIAS[moodKey];
+    var label = DIR[dirKey].label;
+    var pos = t.exps.indexOf(label);
+    var s = pos === 0 ? 12.5 : (pos > 0 ? 10 : -7);
+
+    s += bias.energy[t.energy] || 0;
+    for (var f in bias.flags) { if (t.flags[f]) s += bias.flags[f]; }
+    s += bias.dirs[dirKey] || 0;
+
+    if (texKey) s += t.flags[texKey] ? 9 : -6.5;
+    else s += 0.25 * (flagCount(t) - 2);
+
+    return s;
+  }
+
+  function poolFor(dirKey, texKey) {
+    var label = DIR[dirKey].label;
+    var inDir = TRACKS.filter(function (t) { return t.exps.indexOf(label) !== -1; });
+    if (texKey) {
+      var withTex = inDir.filter(function (t) { return t.flags[texKey]; });
+      if (withTex.length >= (state.trackCount || 5)) return withTex;
+    }
+    return inDir;
+  }
+
+  function hashUnit(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h ^= h >>> 13;
+    h = Math.imul(h, 0x5bd1e995);
+    h ^= h >>> 15;
+    return (h >>> 0) / 4294967296;
+  }
+
+  function chooseTracks(moodKey, dirKey, texKey, exclude, randomize) {
+    var want = state.trackCount || 5;
+    var pool = poolFor(dirKey, texKey);
+    var combo = moodKey + '|' + dirKey + '|' + (texKey || 'mix');
+    var scored = pool.map(function (t) { return { t: t, s: scoreOf(t, moodKey, dirKey, texKey) }; });
+
+    function rank(list, useRandom) {
+      return list.map(function (x) {
+        var jitter = useRandom ? Math.random() * 1.9 : hashUnit(combo + '#' + x.t.no) * 1.6;
+        return { t: x.t, r: x.s + jitter };
+      }).sort(function (a, b) {
+        return b.r - a.r || (a.t.no < b.t.no ? -1 : 1);
+      });
+    }
+
+    function plain(list) { return list.map(function (x) { return x.t; }); }
+
+    var chosen = [];
+    var resetSeen = false;
+
+    if (exclude && Object.keys(exclude).length) {
+      var fresh = scored.filter(function (x) { return !exclude[x.t.no]; });
+      if (fresh.length >= want) {
+        chosen = plain(rank(fresh, true).slice(0, want));
+      } else if (fresh.length > 0) {
+        chosen = plain(rank(fresh, true).slice(0, want));
+        var rest = scored.filter(function (x) { return chosen.indexOf(x.t) === -1; });
+        chosen = chosen.concat(plain(rank(rest, true).slice(0, want - chosen.length)));
+        resetSeen = true;
+      } else {
+        chosen = plain(rank(scored, true).slice(0, want));
+        resetSeen = true;
+      }
+    } else {
+      chosen = plain(rank(scored, !!randomize).slice(0, want));
+    }
+
+    return { picks: chosen, resetSeen: resetSeen };
+  }
+
+  /* ── Rendering & text ─────────────────────────────────── */
+
+  function parseDuration(str) {
+    if (!str) return null;
+    var parts = String(str).split(':');
+    if (parts.length !== 2) return null;
+    var m = parseInt(parts[0], 10);
+    var s = parseInt(parts[1], 10);
+    if (isNaN(m) || isNaN(s)) return null;
+    return m * 60 + s;
+  }
+
+  function formatMMSS(total) {
+    var m = Math.floor(total / 60);
+    var s = total % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  var AVG_TRACK_SEC = (function () {
+    var sum = 0;
+    var n = 0;
+    for (var i = 0; i < TRACKS.length; i++) {
+      var sec = parseDuration(TRACKS[i].duration);
+      if (sec !== null) { sum += sec; n++; }
+    }
+    return n ? sum / n : 180;
+  })();
+
+  function runtimeOf(tracks) {
+    var total = 0;
+    var missing = 0;
+    tracks.forEach(function (t) {
+      var sec = parseDuration(t.duration);
+      if (sec === null) missing++;
+      else total += sec;
+    });
+    if (!tracks.length) return { text: '0:00', full: true };
+    if (missing === 0) return { text: formatMMSS(total), full: true };
+    var estimate = total + missing * AVG_TRACK_SEC;
+    return { text: '약 ' + Math.max(1, Math.round(estimate / 60)) + '분', full: false };
+  }
+
+  function textureLabel() {
+    return state.texture === null ? '자유 믹스' : TEX[state.texture].label;
+  }
+
+  function buildCopyText(summary, rt) {
+    var lines = [];
+    lines.push('Mint Viento 무드 플레이어');
+    lines.push(summary);
+    lines.push('총 ' + state.tracks.length + '곡 · ' + rt.text);
+    lines.push('');
+    state.tracks.forEach(function (t, i) {
+      lines.push((i + 1) + '. ' + t.title + ' — ' + t.artist + (t.duration ? ' (' + t.duration + ')' : ''));
+      lines.push(t.yt);
+      lines.push('');
+    });
+    return lines.join('\n').replace(/\s+$/, '');
+  }
+
+  /* old faint line art removed — the six watercolor sleeves took its place */
+
+  function buildResultSentence(moodKey, dirKey, texKey) {
+    var countWord = { 5: '다섯', 10: '열' }[state.trackCount] || String(state.trackCount);
+    var moodLead = {
+      bright: '밝고 가벼운 날,',
+      low: '조금 가라앉은 날,',
+      tired: '지치고 피곤한 날,',
+      bored: '심심하고 답답한 날,',
+      thinking: '생각이 많은 날,',
+      easy: '그냥 듣고 싶은 날,'
+    }[moodKey] || '';
+    var texPhrase = {
+      quiet: '잔잔한 결로',
+      warm: '따뜻한 결로',
+      exotic: '이국적인 색채로',
+      dreamy: '몽환적인 공기로',
+      groovy: '기분 좋은 그루브로',
+      story: '장면이 그려지는 이야기로',
+      exp: '색다른 실험적 결로'
+    }[texKey] || '결을 가리지 않고';
+    var dirTail = {
+      energetic: '리듬을 끌어올리는 ' + countWord + ' 곡이에요.',
+      calm: '편안하게 내려앉게 하는 ' + countWord + ' 곡이에요.',
+      deep: '감정에 천천히 스며드는 ' + countWord + ' 곡이에요.',
+      fresh: '새로운 자극을 건네는 ' + countWord + ' 곡이에요.',
+      confident: '어깨를 펴게 만드는 ' + countWord + ' 곡이에요.'
+    }[dirKey] || '어울리는 ' + countWord + ' 곡이에요.';
+    return moodLead + ' ' + texPhrase + ' ' + dirTail;
+  }
+
+  function renderResult() {
+    var mood = MOODS[state.mood];
+    var dir = DIR[state.direction];
+    var tex = textureLabel();
+    var sentence = buildResultSentence(state.mood, state.direction, state.texture);
+    var summary = sentence;
+
+    el.resultSummary.textContent = '';
+    el.resultSummary.hidden = true;
+    el.resultCount.textContent = state.tracks.length + '곡';
+    el.coverSide.textContent = 'SIDE A · ' + state.tracks.length + ' TRACKS';
+    el.sleeve.setAttribute('data-mood', state.mood);
+
+    el.countBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', Number(b.dataset.count) === state.trackCount ? 'true' : 'false');
+    });
+
+    el.coverMood.textContent = sentence;
+    el.coverDirection.textContent = '';
+    el.coverTexture.textContent = '';
+
+    var rt = runtimeOf(state.tracks);
+    el.coverRuntime.textContent = rt.text;
+    el.coverRuntime.setAttribute('aria-label', '총 재생시간 ' + rt.text);
+
+    var frag = document.createDocumentFragment();
+    state.tracks.forEach(function (t, i) {
+      var li = document.createElement('li');
+      li.className = 'track';
+
+      var no = document.createElement('span');
+      no.className = 'track-no';
+      no.setAttribute('aria-hidden', 'true');
+      no.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
+
+      var info = document.createElement('div');
+      info.className = 'track-info';
+
+      var title = document.createElement('p');
+      title.className = 'track-title';
+      title.textContent = t.title;
+
+      var meta = document.createElement('p');
+      meta.className = 'track-meta';
+
+      var artist = document.createElement('span');
+      artist.className = 'track-artist';
+      artist.textContent = t.artist;
+      meta.appendChild(artist);
+
+      if (t.duration) {
+        var sep = document.createElement('span');
+        sep.className = 'track-sep';
+        sep.setAttribute('aria-hidden', 'true');
+        sep.textContent = '·';
+        var dur = document.createElement('span');
+        dur.className = 'track-dur';
+        dur.textContent = t.duration;
+        meta.appendChild(sep);
+        meta.appendChild(dur);
+      }
+
+      info.appendChild(title);
+      info.appendChild(meta);
+
+      var a = document.createElement('a');
+      a.className = 'yt-link';
+      a.href = t.yt;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.setAttribute('aria-label', t.title + ' — YouTube에서 열기');
+      a.appendChild(document.createTextNode('YouTube '));
+      var arrow = document.createElement('span');
+      arrow.className = 'arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '↗';
+      a.appendChild(arrow);
+
+      li.appendChild(no);
+      li.appendChild(info);
+      li.appendChild(a);
+      frag.appendChild(li);
+    });
+    el.trackList.replaceChildren(frag);
+
+    el.copyText.value = buildCopyText(summary, rt);
+  }
+
+  function countWordOf(n) {
+    return { 5: '다섯', 10: '열' }[n] || String(n);
+  }
+
+  function buildAnnounce() {
+    return MOODS[state.mood].label + ', ' + DIR[state.direction].label + ', ' + textureLabel() + '에 맞춘 ' + countWordOf(state.trackCount) + ' 곡을 골랐어요.';
+  }
+
+  function openResult(isReroll) {
+    var res = chooseTracks(state.mood, state.direction, state.texture, isReroll ? state.seen : null, isReroll);
+    if (isReroll || res.resetSeen) state.seen = {};
+    res.picks.forEach(function (t) { state.seen[t.no] = true; });
+    state.tracks = res.picks;
+    renderResult();
+
+    if (!isReroll) {
+      closeCopyBox();
+      showView('result');
+      say(buildAnnounce(), false);
+    } else {
+      say('새로 ' + countWordOf(state.trackCount) + ' 곡을 골랐어요.', true);
+      if (window.matchMedia && window.matchMedia('(max-width: 919px)').matches && el.resultHead.scrollIntoView) {
+        try {
+          el.resultHead.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        } catch (e) {
+          el.resultHead.scrollIntoView();
+        }
+      }
+    }
+  }
+
+  /* ── Events ───────────────────────────────────────────── */
+
+  el.startBtn.addEventListener('click', function () {
+    resetAll();
+    showView('step1');
+  });
+
+  el.moodBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.dataset.mood;
+      if (state.mood !== key) {
+        state.direction = null;
+        state.texture = undefined;
+        state.seen = {};
+      }
+      state.mood = key;
+      showView('step2');
+    });
+  });
+
+  el.dirBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.dataset.dir;
+      if (state.direction !== key) {
+        state.texture = undefined;
+        state.seen = {};
+      }
+      state.direction = key;
+      showView('step3');
+    });
+  });
+
+  el.texBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.texture = btn.dataset.tex;
+      state.seen = {};
+      openResult(false);
+    });
+  });
+
+  el.skipBtn.addEventListener('click', function () {
+    state.texture = null;
+    state.seen = {};
+    openResult(false);
+  });
+
+  el.backBtn.addEventListener('click', function () {
+    if (state.view === 'step1') {
+      resetAll();
+      showView('intro');
+    } else if (state.view === 'step2') {
+      showView('step1');
+    } else if (state.view === 'step3') {
+      showView('step2');
+    } else if (state.view === 'result') {
+      closeCopyBox();
+      showView('step3');
+    }
+  });
+
+  el.rerollBtn.addEventListener('click', function () {
+    if (!state.mood || !state.direction) return;
+    openResult(true);
+  });
+
+  el.countBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var n = Number(btn.dataset.count) || 5;
+      if (state.trackCount === n) return;
+      state.trackCount = n;
+      if (state.mood && state.direction) {
+        openResult(false);
+      }
+    });
+  });
+
+  el.copyToggle.addEventListener('click', function () {
+    var opening = el.copyBox.hidden;
+    if (opening) {
+      el.copyBox.hidden = false;
+      el.copyToggle.setAttribute('aria-expanded', 'true');
+      try {
+        el.copyText.focus({ preventScroll: true });
+        el.copyText.select();
+      } catch (e) {
+        try { el.copyText.focus(); } catch (e2) {}
+      }
+    } else {
+      closeCopyBox();
+      try { el.copyToggle.focus({ preventScroll: true }); } catch (e) { el.copyToggle.focus(); }
+    }
+  });
+
+  el.restartBtn.addEventListener('click', function () {
+    resetAll();
+    showView('intro');
+  });
+
+  /* ── Start ────────────────────────────────────────────── */
+
+  setAmbient();
+  updateSelections();
+  showView('intro', { noFocus: true, noAnim: true });
+})();
+</script>
+</body>
+</html>
